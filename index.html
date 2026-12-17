@@ -1,15 +1,489 @@
+
 <!DOCTYPE html>
-<html lang="bn"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Uzzibon Social Organisation</title><link href="logo.jpg" rel="icon"/><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&amp;display=swap" rel="stylesheet"/><style>
-*{box-sizing:border-box}body{margin:0;background:#f5f8f3;color:#173c2c;font-family:'Hind Siliguri',Arial,sans-serif;line-height:1.65}header{text-align:center;background:#075331;color:white;padding:20px}header img{width:115px;border-radius:50%}h1,h2,p{margin:8px 0}h1{font-size:clamp(25px,4vw,42px)}.language{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:4px}.language .top-donate{background:#ffcf45;color:#173c2c;font-weight:bold}.language .top-donate:hover{background:#ffe28a}button,.btn{font:inherit;background:#bd2335;color:white;border:0;border-radius:8px;padding:9px 18px;cursor:pointer;text-decoration:none;display:inline-block;margin:5px}.language button[aria-pressed="true"]{outline:2px solid white;outline-offset:2px}nav{background:#043d26;text-align:center;padding:10px;position:sticky;top:0;z-index:2}nav a{color:white;text-decoration:none;display:inline-block;padding:5px 10px}.hero{position:relative;background:#123d2b;color:white;text-align:center}.hero img{width:100%;height:clamp(230px,48vw,550px);object-fit:contain;display:block;background:#102e23}.hero h2{font-size:clamp(24px,4vw,40px)}.hero div{padding:12px}.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:35px;background:#e4f0e6;padding:20px;text-align:center;font-size:22px;font-weight:bold}section{max-width:1150px;margin:22px auto;padding:30px 22px;background:white;border-radius:14px;scroll-margin-top:130px;text-align:center}h2{color:inherit}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}figure{margin:0;background:#edf4ee;border-radius:10px;overflow:hidden}figure img{width:100%;height:220px;object-fit:contain;background:#e1e9e2;display:block}figcaption{padding:10px}footer{background:#043d26;color:white;text-align:center;padding:30px}footer img{width:65px;border-radius:50%}@media(max-width:600px){nav{position:static}section{margin:12px;padding:20px 12px}}
-</style><style>.breaking{display:flex;align-items:stretch;background:white;color:#075331;border-bottom:3px solid #c5162e;overflow:hidden}.breaking strong{background:#c5162e;color:white;padding:12px;white-space:nowrap;z-index:1}.breaking-window{flex:1;overflow:hidden;white-space:nowrap;display:flex;align-items:center}.breaking-window span{display:inline-block;flex:none;min-width:max-content;padding-left:100%;animation:breakingScroll 25s linear infinite;font-weight:bold}.breaking-window:hover span{animation-play-state:paused}@keyframes breakingScroll{to{transform:translateX(-100%)}}
-#winter-aid .gallery{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}#winter-aid img{height:260px;object-fit:contain}#winter-aid video{width:100%;max-width:480px;max-height:650px;background:#102e23;border-radius:12px}#winter-aid a{display:block}</style></head><body><header><div id="uzzClock" style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;background:#043d26;color:#fff;padding:8px 12px;border-radius:8px;margin-bottom:12px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums"><span id="uzzDate"></span><span id="uzzTime"></span></div><div class="language"><button id="bnBtn" type="button">বাংলা</button><button id="enBtn" type="button">English</button><a class="btn top-donate" href="#donation-page">♥ Donate</a></div><img alt="Uzzibon logo" src="logo.jpg"/><h1 data-bn="উজ্জীবন সোস্যাল অর্গানাইজেশন" data-en="Uzzibon Social Organisation">উজ্জীবন সোস্যাল অর্গানাইজেশন</h1><p data-bn="সমাজ কল্যাণে নিবেদিত একটি অরাজনৈতিক স্বেচ্ছাসেবী সংগঠন।" data-en="A non-political voluntary organisation dedicated to social welfare.">সমাজ কল্যাণে নিবেদিত একটি অরাজনৈতিক স্বেচ্ছাসেবী সংগঠন।</p></header><nav><a data-bn="হোম" data-en="Home" href="#home">হোম</a><a data-bn="পরিচিতি" data-en="About" href="#about">পরিচিতি</a><a data-bn="কার্যক্রম" data-en="Activities" href="#activities">কার্যক্রম</a><a data-bn="কমিটি" data-en="Committee" href="#committee">কমিটি</a><a data-bn="গ্যালারি" data-en="Gallery" href="#gallery">গ্যালারি</a><a data-bn="নোটিশ" data-en="Notice" href="#notice">নোটিশ</a><a data-bn="সদস্য হোন" data-en="Join us" href="#join">সদস্য হোন</a><a data-bn="অনুদান" data-en="Donate" href="#donation-page">অনুদান</a><a data-bn="যোগাযোগ" data-en="Contact" href="#contact">যোগাযোগ</a><a data-bn="ফেসবুক পোস্ট" data-en="Facebook Posts" href="#facebook-feed">ফেসবুক পোস্ট</a></nav><div class="breaking"><strong>BREAKING NEWS</strong><div class="breaking-window"><span data-bn="উজ্জীবন সোস্যাল অর্গানাইজেশনের পক্ষ থেকে সকলকে ১৬ ডিসেম্বর মহান বিজয় দিবসের আন্তরিক শুভেচ্ছা ও অভিনন্দন। — মাকসুদুর রহমান (সভাপতি)।" data-en="Heartfelt greetings and congratulations to everyone on Victory Day, 16 December, on behalf of Uzzibon Social Organisation. — Maksudur Rahman (President).">উজ্জীবন সোস্যাল অর্গানাইজেশনের পক্ষ থেকে সকলকে ১৬ ডিসেম্বর মহান বিজয় দিবসের আন্তরিক শুভেচ্ছা ও অভিনন্দন। — মাকসুদুর রহমান (সভাপতি)।</span></div></div><main><div class="hero" id="home"><img alt="Organisation activities" id="slide" src="photo2.jpg"/><div><h2 data-bn="মানবতার সেবায় উজ্জীবন" data-en="Uzzibon in the Service of Humanity">মানবতার সেবায় উজ্জীবন</h2><button aria-label="Previous" onclick="move(-1)">❮</button><button id="pause" onclick="toggle()">Ⅱ</button><button aria-label="Next" onclick="move(1)">❯</button></div></div><div class="stats"><span data-bn="প্রতিষ্ঠিত: ২০০৮" data-en="Established: 2008">প্রতিষ্ঠিত: ২০০৮</span><span data-bn="নিবন্ধন: ০৭৫৪" data-en="Reg: 0754">নিবন্ধন: ০৭৫৪</span><span data-bn="২০,০০০+ ফেসবুক অনুসারী" data-en="20,000+ Facebook followers">২০,০০০+ ফেসবুক অনুসারী</span></div><section id="about"><h2 data-bn="পরিচিতি" data-en="About">পরিচিতি</h2><p data-bn="২০০৮ সালে প্রতিষ্ঠিত উজ্জীবন সোস্যাল অর্গানাইজেশন সমাজ কল্যাণে নিবেদিত একটি অরাজনৈতিক স্বেচ্ছাসেবী সংগঠন।" data-en="Established in 2008, Uzzibon Social Organisation is a non-political voluntary organisation dedicated to social welfare.">২০০৮ সালে প্রতিষ্ঠিত উজ্জীবন সোস্যাল অর্গানাইজেশন সমাজ কল্যাণে নিবেদিত একটি অরাজনৈতিক স্বেচ্ছাসেবী সংগঠন।</p></section><section id="activities"><h2 data-bn="কার্যক্রম" data-en="Activities">কার্যক্রম</h2><p data-bn="চিকিৎসাসেবা, মানবিক সহায়তা, সামাজিক ও ধর্মীয় আয়োজন এবং ক্রীড়া কার্যক্রম।" data-en="Medical services, humanitarian assistance, community and religious programmes, and sports.">চিকিৎসাসেবা, মানবিক সহায়তা, সামাজিক ও ধর্মীয় আয়োজন এবং ক্রীড়া কার্যক্রম।</p></section><section id="winter-aid"><h2 data-bn="শীতার্ত মানুষের মাঝে কম্বল বিতরণ" data-en="Winter Blanket Distribution">শীতার্ত মানুষের মাঝে কম্বল বিতরণ</h2><p data-bn="মানবতার সেবায় উজ্জীবন সোস্যাল অর্গানাইজেশন। শীতার্ত মানুষের মাঝে উষ্ণতা ছড়িয়ে দিতে আমাদের কম্বল বিতরণ কার্যক্রম।" data-en="Uzzibon Social Organisation brings warmth to people in need through its blanket distribution initiative.">মানবতার সেবায় উজ্জীবন সোস্যাল অর্গানাইজেশন। শীতার্ত মানুষের মাঝে উষ্ণতা ছড়িয়ে দিতে আমাদের কম্বল বিতরণ কার্যক্রম।</p><div class="gallery"><figure><a href="WhatsApp%20Image%202026-12-17%20at%207.18.54%20PM.jpeg" rel="noopener" target="_blank"><img alt="কম্বল বিতরণ 1" loading="lazy" src="WhatsApp%20Image%202026-12-17%20at%207.18.54%20PM.jpeg"/></a></figure><figure><a href="WhatsApp%20Image%202026-12-17%20at%207.18.55%20PM%20%281%29.jpeg" rel="noopener" target="_blank"><img alt="কম্বল বিতরণ 2" loading="lazy" src="WhatsApp%20Image%202026-12-17%20at%207.18.55%20PM%20%281%29.jpeg"/></a></figure><figure><a href="WhatsApp%20Image%202026-12-17%20at%207.18.55%20PM.jpeg" rel="noopener" target="_blank"><img alt="কম্বল বিতরণ 3" loading="lazy" src="WhatsApp%20Image%202026-12-17%20at%207.18.55%20PM.jpeg"/></a></figure><figure><a href="WhatsApp%20Image%202026-12-17%20at%207.18.56%20PM.jpeg" rel="noopener" target="_blank"><img alt="কম্বল বিতরণ 4" loading="lazy" src="WhatsApp%20Image%202026-12-17%20at%207.18.56%20PM.jpeg"/></a></figure><figure><a href="WhatsApp%20Image%202026-12-17%20at%207.18.57%20PM%20%281%29.jpeg" rel="noopener" target="_blank"><img alt="কম্বল বিতরণ 5" loading="lazy" src="WhatsApp%20Image%202026-12-17%20at%207.18.57%20PM%20%281%29.jpeg"/></a></figure><figure><a href="WhatsApp%20Image%202026-12-17%20at%207.18.57%20PM%20%282%29.jpeg" rel="noopener" target="_blank"><img alt="কম্বল বিতরণ 6" loading="lazy" src="WhatsApp%20Image%202026-12-17%20at%207.18.57%20PM%20%282%29.jpeg"/></a></figure><figure><a href="WhatsApp%20Image%202026-12-17%20at%207.18.57%20PM.jpeg" rel="noopener" target="_blank"><img alt="কম্বল বিতরণ 7" loading="lazy" src="WhatsApp%20Image%202026-12-17%20at%207.18.57%20PM.jpeg"/></a></figure><figure><a href="WhatsApp%20Image%202026-12-17%20at%207.18.58%20PM.jpeg" rel="noopener" target="_blank"><img alt="কম্বল বিতরণ 8" loading="lazy" src="WhatsApp%20Image%202026-12-17%20at%207.18.58%20PM.jpeg"/></a></figure><figure><a href="WhatsApp%20Image%202026-12-17%20at%207.18.59%20PM%20%281%29.jpeg" rel="noopener" target="_blank"><img alt="কম্বল বিতরণ 9" loading="lazy" src="WhatsApp%20Image%202026-12-17%20at%207.18.59%20PM%20%281%29.jpeg"/></a></figure><figure><a href="WhatsApp%20Image%202026-12-17%20at%207.18.59%20PM.jpeg" rel="noopener" target="_blank"><img alt="কম্বল বিতরণ 10" loading="lazy" src="WhatsApp%20Image%202026-12-17%20at%207.18.59%20PM.jpeg"/></a></figure></div><h3 data-bn="কার্যক্রমের ভিডিও" data-en="Activity Video">কার্যক্রমের ভিডিও</h3><video controls="" playsinline="" preload="metadata" src="WhatsApp%20Video%202026-12-17%20at%207.18.40%20PM.mp4"></video></section><section id="committee"><h2 data-bn="কমিটি" data-en="Committee">কমিটি</h2><p data-bn="কমিটির নাম ও পদবি পরে যুক্ত করা হবে।" data-en="Committee names and roles will be added later.">কমিটির নাম ও পদবি পরে যুক্ত করা হবে।</p></section><section id="gallery"><h2 data-bn="ফটো গ্যালারি" data-en="Photo gallery">ফটো গ্যালারি</h2><div class="gallery"><figure><a href="photo1.jpg" rel="noopener" target="_blank"><img alt="Community gathering" loading="lazy" src="photo1.jpg"/></a><figcaption data-bn="সামাজিক আয়োজন" data-en="Community gathering">সামাজিক আয়োজন</figcaption></figure><figure><a href="photo2.jpg" rel="noopener" target="_blank"><img alt="National Social Services Day 2023" loading="lazy" src="photo2.jpg"/></a><figcaption data-bn="জাতীয় সমাজসেবা দিবস ২০২৩" data-en="National Social Services Day 2023">জাতীয় সমাজসেবা দিবস ২০২৩</figcaption></figure><figure><a href="photo3.jpg" rel="noopener" target="_blank"><img alt="Organisation members" loading="lazy" src="photo3.jpg"/></a><figcaption data-bn="সংগঠনের সদস্যবৃন্দ" data-en="Organisation members">সংগঠনের সদস্যবৃন্দ</figcaption></figure><figure><a href="photo4.jpg" rel="noopener" target="_blank"><img alt="Prayer gathering" loading="lazy" src="photo4.jpg"/></a><figcaption data-bn="দোয়া মাহফিল" data-en="Prayer gathering">দোয়া মাহফিল</figcaption></figure><figure><a href="photo5.jpg" rel="noopener" target="_blank"><img alt="Religious programme" loading="lazy" src="photo5.jpg"/></a><figcaption data-bn="ওয়াজ মাহফিল" data-en="Religious programme">ওয়াজ মাহফিল</figcaption></figure><figure><a href="photo6.jpg" rel="noopener" target="_blank"><img alt="Community and religious programme" loading="lazy" src="photo6.jpg"/></a><figcaption data-bn="সামাজিক ও ধর্মীয় আয়োজন" data-en="Community and religious programme">সামাজিক ও ধর্মীয় আয়োজন</figcaption></figure><figure><a href="photo7.jpg" rel="noopener" target="_blank"><img alt="Sports activities" loading="lazy" src="photo7.jpg"/></a><figcaption data-bn="ক্রীড়া কার্যক্রম" data-en="Sports activities">ক্রীড়া কার্যক্রম</figcaption></figure><figure><a href="photo8.jpg" rel="noopener" target="_blank"><img alt="Football gathering" loading="lazy" src="photo8.jpg"/></a><figcaption data-bn="ফুটবল আয়োজন" data-en="Football gathering">ফুটবল আয়োজন</figcaption></figure><figure><a href="photo10.jpg" rel="noopener" target="_blank"><img alt="Free medical services" loading="lazy" src="photo10.jpg"/></a><figcaption data-bn="বিনামূল্যে চিকিৎসাসেবা" data-en="Free medical services">বিনামূল্যে চিকিৎসাসেবা</figcaption></figure><figure><a href="photo11.jpg" rel="noopener" target="_blank"><img alt="Volunteer activities" loading="lazy" src="photo11.jpg"/></a><figcaption data-bn="স্বেচ্ছাসেবী কার্যক্রম" data-en="Volunteer activities">স্বেচ্ছাসেবী কার্যক্রম</figcaption></figure><figure><a href="photo12.jpg" rel="noopener" target="_blank"><img alt="Relief activities" loading="lazy" src="photo12.jpg"/></a><figcaption data-bn="সহায়তা কার্যক্রম" data-en="Relief activities">সহায়তা কার্যক্রম</figcaption></figure><figure><a href="photo13.jpg" rel="noopener" target="_blank"><img alt="Relief supplies" loading="lazy" src="photo13.jpg"/></a><figcaption data-bn="সহায়তা সামগ্রী" data-en="Relief supplies">সহায়তা সামগ্রী</figcaption></figure><figure><a href="photo14.jpg" rel="noopener" target="_blank"><img alt="Humanitarian assistance" loading="lazy" src="photo14.jpg"/></a><figcaption data-bn="মানবিক সহায়তা" data-en="Humanitarian assistance">মানবিক সহায়তা</figcaption></figure></div></section><section id="notice"><h2 data-bn="নোটিশ" data-en="Notice">নোটিশ</h2><p data-bn="আমাদের ওয়েবসাইটে স্বাগতম।" data-en="Welcome to our website.">আমাদের ওয়েবসাইটে স্বাগতম।</p></section><section id="join"><h2 data-bn="সদস্য হোন" data-en="Join us">সদস্য হোন</h2><p data-bn="সদস্য হতে অনলাইন আবেদন ফর্ম পূরণ করুন।" data-en="Complete the online membership application form.">সদস্য হতে অনলাইন আবেদন ফর্ম পূরণ করুন।</p><a class="btn" data-bn="সদস্যপদ আবেদন করুন" data-en="Apply for Membership" href="https://docs.google.com/forms/d/e/1FAIpQLSdxp1PzbvqPbEcALl_XuJMPsIKFwfK3ui9QL60GJ_P_lCyllg/viewform" rel="noopener" target="_blank">সদস্যপদ আবেদন করুন</a></section><section id="donation"><h2 data-bn="অনুদান" data-en="Donate">অনুদান</h2><p data-bn="সহযোগিতার জন্য আমাদের সঙ্গে যোগাযোগ করুন।" data-en="Contact us to support our work.">সহযোগিতার জন্য আমাদের সঙ্গে যোগাযোগ করুন।</p><a class="btn" data-bn="ফেসবুকে যোগাযোগ" data-en="Contact on Facebook" href="https://www.facebook.com/uywso" rel="noopener" target="_blank">ফেসবুকে যোগাযোগ</a></section><section id="contact"><h2 data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</h2><p data-bn="নারায়ণগঞ্জ, বাংলাদেশ — ১৪৩২" data-en="Narayanganj, Bangladesh — 1432">নারায়ণগঞ্জ, বাংলাদেশ — ১৪৩২</p><a class="btn" data-bn="ফেসবুকে যোগাযোগ" data-en="Contact on Facebook" href="https://www.facebook.com/uywso" rel="noopener" target="_blank">ফেসবুকে যোগাযোগ</a></section><section id="facebook-feed" style="padding:30px 15px;text-align:center;">
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uzzibon Social Organisation</title>
+<link rel="icon" href="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8f3;color:#173c2c;font-family:'Hind Siliguri',Arial,sans-serif;line-height:1.65}
+header{text-align:center;background:#075331;color:white;padding:20px}
+header img{width:115px;border-radius:50%}
+h1,h2,p{margin:8px 0}
+h1{font-size:clamp(25px,4vw,42px)}
+.language{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:4px}
+.language .top-donate{background:#ffcf45;color:#173c2c;font-weight:bold}
+.language .top-donate:hover{background:#ffe28a}
+button,.btn{font:inherit;background:#bd2335;color:white;border:0;border-radius:8px;padding:9px 18px;cursor:pointer;text-decoration:none;display:inline-block;margin:5px}
+.language button[aria-pressed="true"]{outline:2px solid white;outline-offset:2px}
+nav{background:#043d26;text-align:center;padding:10px;position:sticky;top:0;z-index:2}
+nav a{color:white;text-decoration:none;display:inline-block;padding:5px 10px}
+.hero{position:relative;background:#123d2b;color:white;text-align:center}
+.hero img{width:100%;height:clamp(230px,48vw,550px);object-fit:contain;display:block;background:#102e23}
+.hero h2{font-size:clamp(24px,4vw,40px)}
+.hero div{padding:12px}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:35px;background:#e4f0e6;padding:20px;text-align:center;font-size:22px;font-weight:bold}
+section{max-width:1150px;margin:22px auto;padding:30px 22px;background:white;border-radius:14px;scroll-margin-top:130px;text-align:center}
+h2{color:inherit}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+figure{margin:0;background:#edf4ee;border-radius:10px;overflow:hidden}
+figure img{width:100%;height:220px;object-fit:contain;background:#e1e9e2;display:block}
+figcaption{padding:10px}
+footer{background:#043d26;color:white;text-align:center;padding:30px}
+footer img{width:65px;border-radius:50%}
+
+.breaking{display:flex;align-items:stretch;background:white;color:#075331;border-bottom:3px solid #c5162e;overflow:hidden}
+.breaking strong{background:#c5162e;color:white;padding:12px;white-space:nowrap;z-index:1}
+.breaking-window{flex:1;overflow:hidden;white-space:nowrap;display:flex;align-items:center}
+.breaking-window span{display:inline-block;flex:none;min-width:max-content;padding-left:100%;animation:breakingScroll 25s linear infinite;font-weight:bold}
+.breaking-window:hover span{animation-play-state:paused}
+@keyframes breakingScroll{to{transform:translateX(-100%)}}
+
+#winter-aid .gallery{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#winter-aid img{height:260px;object-fit:contain}
+#winter-aid video{width:100%;max-width:480px;max-height:650px;background:#102e23;border-radius:12px}
+#winter-aid a{display:block}
+
+#uzzClock{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;background:#043d26;color:#fff;padding:8px 12px;border-radius:8px;margin-bottom:12px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+
+#musicBtn{position:fixed;bottom:90px;right:20px;background:#075331;color:white;border:2px solid white;border-radius:50%;width:52px;height:52px;font-size:23px;cursor:pointer;z-index:9999;box-shadow:0 3px 12px #0004;padding:0}
+
+#donation-page{display:none;position:fixed;inset:0;z-index:99999;background:#f5f8f3;overflow:auto;padding:24px 12px;max-width:none;margin:0;border-radius:0}
+#donation-page:target{display:block}
+#donation-page .donate-panel{max-width:540px;margin:20px auto;background:white;border-radius:16px;padding:24px;text-align:center;box-shadow:0 8px 30px #0002}
+#donation-page .donate-head{background:#075331;color:white;border-radius:12px;padding:20px}
+#donation-page .donate-notice{background:#fff5d8;border:1px solid #e6cc80;padding:18px;border-radius:10px;margin:20px 0}
+#donation-page .donate-amounts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#donation-page .donate-amounts button{padding:10px 18px;border:1px solid #075331;border-radius:8px;background:white;color:#075331;cursor:pointer}
+#donation-page .donate-amounts button[aria-pressed=true]{background:#075331;color:white}
+#donation-page input{width:100%;padding:12px;border:1px solid #aaa;border-radius:8px;margin:10px 0;font:inherit}
+#donation-page .donate-disabled{padding:12px;border:0;border-radius:8px;background:#ddd;color:#555;width:100%;font:inherit;cursor:not-allowed}
+body:has(#donation-page:target){overflow:hidden}
+
+@media(max-width:600px){
+nav{position:static}
+section{margin:12px;padding:20px 12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div id="uzzClock">
+<span id="uzzDate"></span>
+<span id="uzzTime"></span>
+</div>
+
+<div class="language">
+<button id="bnBtn" type="button">বাংলা</button>
+<button id="enBtn" type="button">English</button>
+<a class="btn top-donate" href="#donation-page">♥ Donate</a>
+</div>
+
+<img src="logo.jpg" alt="Uzzibon logo">
+
+<h1 data-bn="উজ্জীবন সোস্যাল অর্গানাইজেশন" data-en="Uzzibon Social Organisation">উজ্জীবন সোস্যাল অর্গানাইজেশন</h1>
+
+<p data-bn="সমাজ কল্যাণে নিবেদিত একটি অরাজনৈতিক স্বেচ্ছাসেবী সংগঠন।" data-en="A non-political voluntary organisation dedicated to social welfare.">সমাজ কল্যাণে নিবেদিত একটি অরাজনৈতিক স্বেচ্ছাসেবী সংগঠন।</p>
+</header>
+
+<nav>
+<a href="#home" data-bn="হোম" data-en="Home">হোম</a>
+<a href="#about" data-bn="পরিচিতি" data-en="About">পরিচিতি</a>
+<a href="#activities" data-bn="কার্যক্রম" data-en="Activities">কার্যক্রম</a>
+<a href="#committee" data-bn="কমিটি" data-en="Committee">কমিটি</a>
+<a href="#gallery" data-bn="গ্যালারি" data-en="Gallery">গ্যালারি</a>
+<a href="#notice" data-bn="নোটিশ" data-en="Notice">নোটিশ</a>
+<a href="#join" data-bn="সদস্য হোন" data-en="Join us">সদস্য হোন</a>
+<a href="#donation-page" data-bn="অনুদান" data-en="Donate">অনুদান</a>
+<a href="#contact" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a>
+<a href="#facebook-feed" data-bn="ফেসবুক পোস্ট" data-en="Facebook Posts">ফেসবুক পোস্ট</a>
+</nav>
+
+<!-- NEW NOTICE -->
+<div class="breaking">
+<strong data-bn="নোটিশ" data-en="NOTICE">নোটিশ</strong>
+<div class="breaking-window">
+<span data-bn="উজ্জীবন সোস্যাল অর্গানাইজেশন — মানুষের কল্যাণে, মানবতার পাশে। সমাজ কল্যাণে নিবেদিত একটি অরাজনৈতিক স্বেচ্ছাসেবী সংগঠন। 🤝 মানবসেবা | 🌿 পরিবেশ সংরক্ষণ | 🩸 রক্তদান | 📚 শিক্ষা সহায়তা | 🚑 দুর্যোগে মানবিক সহায়তা | 💙 সচেতনতামূলক কার্যক্রম" data-en="Uzzibon Social Organisation — For the welfare of people, standing beside humanity. A non-political voluntary organisation dedicated to social welfare. 🤝 Humanitarian Service | 🌿 Environmental Conservation | 🩸 Blood Donation | 📚 Educational Support | 🚑 Disaster Relief | 💙 Awareness Activities">
+উজ্জীবন সোস্যাল অর্গানাইজেশন — মানুষের কল্যাণে, মানবতার পাশে। সমাজ কল্যাণে নিবেদিত একটি অরাজনৈতিক স্বেচ্ছাসেবী সংগঠন। 🤝 মানবসেবা | 🌿 পরিবেশ সংরক্ষণ | 🩸 রক্তদান | 📚 শিক্ষা সহায়তা | 🚑 দুর্যোগে মানবিক সহায়তা | 💙 সচেতনতামূলক কার্যক্রম
+</span>
+</div>
+</div>
+
+<main>
+
+<div class="hero" id="home">
+<img id="slide" src="photo2.jpg" alt="Organisation activities">
+<div>
+<h2 data-bn="মানবতার সেবায় উজ্জীবন" data-en="Uzzibon in the Service of Humanity">মানবতার সেবায় উজ্জীবন</h2>
+<button aria-label="Previous" onclick="move(-1)">❮</button>
+<button id="pause" onclick="toggle()">Ⅱ</button>
+<button aria-label="Next" onclick="move(1)">❯</button>
+</div>
+</div>
+
+<div class="stats">
+<span data-bn="প্রতিষ্ঠিত: ২০০৮" data-en="Established: 2008">প্রতিষ্ঠিত: ২০০৮</span>
+<span data-bn="নিবন্ধন: ০৭৫৪" data-en="Reg: 0754">নিবন্ধন: ০৭৫৪</span>
+<span data-bn="২০,০০০+ ফেসবুক অনুসারী" data-en="20,000+ Facebook followers">২০,০০০+ ফেসবুক অনুসারী</span>
+</div>
+
+<section id="about">
+<h2 data-bn="পরিচিতি" data-en="About">পরিচিতি</h2>
+<p data-bn="২০০৮ সালে প্রতিষ্ঠিত উজ্জীবন সোস্যাল অর্গানাইজেশন সমাজ কল্যাণে নিবেদিত একটি অরাজনৈতিক স্বেচ্ছাসেবী সংগঠন।" data-en="Established in 2008, Uzzibon Social Organisation is a non-political voluntary organisation dedicated to social welfare.">২০০৮ সালে প্রতিষ্ঠিত উজ্জীবন সোস্যাল অর্গানাইজেশন সমাজ কল্যাণে নিবেদিত একটি অরাজনৈতিক স্বেচ্ছাসেবী সংগঠন।</p>
+</section>
+
+<section id="activities">
+<h2 data-bn="কার্যক্রম" data-en="Activities">কার্যক্রম</h2>
+<p data-bn="চিকিৎসাসেবা, মানবিক সহায়তা, সামাজিক ও ধর্মীয় আয়োজন এবং ক্রীড়া কার্যক্রম।" data-en="Medical services, humanitarian assistance, community and religious programmes, and sports.">চিকিৎসাসেবা, মানবিক সহায়তা, সামাজিক ও ধর্মীয় আয়োজন এবং ক্রীড়া কার্যক্রম।</p>
+</section>
+
+<section id="winter-aid">
+<h2 data-bn="শীতার্ত মানুষের মাঝে কম্বল বিতরণ" data-en="Winter Blanket Distribution">শীতার্ত মানুষের মাঝে কম্বল বিতরণ</h2>
+
+<p data-bn="মানবতার সেবায় উজ্জীবন সোস্যাল অর্গানাইজেশন। শীতার্ত মানুষের মাঝে উষ্ণতা ছড়িয়ে দিতে আমাদের কম্বল বিতরণ কার্যক্রম।" data-en="Uzzibon Social Organisation brings warmth to people in need through its blanket distribution initiative.">মানবতার সেবায় উজ্জীবন সোস্যাল অর্গানাইজেশন। শীতার্ত মানুষের মাঝে উষ্ণতা ছড়িয়ে দিতে আমাদের কম্বল বিতরণ কার্যক্রম।</p>
+
+<div class="gallery" id="winterGallery"></div>
+
+<h3 data-bn="কার্যক্রমের ভিডিও" data-en="Activity Video">কার্যক্রমের ভিডিও</h3>
+
+<video controls playsinline preload="metadata" src="WhatsApp%20Video%202026-12-17%20at%207.18.40%20PM.mp4"></video>
+</section>
+
+<section id="committee">
+<h2 data-bn="কমিটি" data-en="Committee">কমিটি</h2>
+<p data-bn="কমিটির নাম ও পদবি পরে যুক্ত করা হবে।" data-en="Committee names and roles will be added later.">কমিটির নাম ও পদবি পরে যুক্ত করা হবে।</p>
+</section>
+
+<section id="gallery">
+<h2 data-bn="ফটো গ্যালারি" data-en="Photo gallery">ফটো গ্যালারি</h2>
+<div class="gallery" id="photoGallery"></div>
+</section>
+
+<section id="notice">
+<h2 data-bn="নোটিশ" data-en="Notice">নোটিশ</h2>
+<p data-bn="আমাদের ওয়েবসাইটে স্বাগতম।" data-en="Welcome to our website.">আমাদের ওয়েবসাইটে স্বাগতম।</p>
+</section>
+
+<section id="join">
+<h2 data-bn="সদস্য হোন" data-en="Join us">সদস্য হোন</h2>
+<p data-bn="সদস্য হতে অনলাইন আবেদন ফর্ম পূরণ করুন।" data-en="Complete the online membership application form.">সদস্য হতে অনলাইন আবেদন ফর্ম পূরণ করুন।</p>
+
+<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdxp1PzbvqPbEcALl_XuJMPsIKFwfK3ui9QL60GJ_P_lCyllg/viewform" target="_blank" rel="noopener" data-bn="সদস্যপদ আবেদন করুন" data-en="Apply for Membership">সদস্যপদ আবেদন করুন</a>
+</section>
+
+<section id="donation">
+<h2 data-bn="অনুদান" data-en="Donate">অনুদান</h2>
+<p data-bn="সহযোগিতার জন্য আমাদের সঙ্গে যোগাযোগ করুন।" data-en="Contact us to support our work.">সহযোগিতার জন্য আমাদের সঙ্গে যোগাযোগ করুন।</p>
+
+<a class="btn" href="https://www.facebook.com/uywso" target="_blank" rel="noopener" data-bn="ফেসবুকে যোগাযোগ" data-en="Contact on Facebook">ফেসবুকে যোগাযোগ</a>
+</section>
+
+<section id="contact">
+<h2 data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</h2>
+<p data-bn="নারায়ণগঞ্জ, বাংলাদেশ — ১৪৩২" data-en="Narayanganj, Bangladesh — 1432">নারায়ণগঞ্জ, বাংলাদেশ — ১৪৩২</p>
+
+<a class="btn" href="https://www.facebook.com/uywso" target="_blank" rel="noopener" data-bn="ফেসবুকে যোগাযোগ" data-en="Contact on Facebook">ফেসবুকে যোগাযোগ</a>
+</section>
+
+<section id="facebook-feed" style="padding:30px 15px;text-align:center">
 <h2 data-bn="সর্বশেষ সংবাদ ও ফেসবুক পোস্ট" data-en="Latest News and Facebook Posts">সর্বশেষ সংবাদ ও ফেসবুক পোস্ট</h2>
-<iframe allowfullscreen="true" height="800" loading="lazy" scrolling="no" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fuywso&amp;tabs=timeline&amp;width=500&amp;height=800&amp;adapt_container_width=true" style="border:none;overflow:hidden;max-width:100%;" title="Uzzibon Facebook Timeline" width="500"></iframe>
-<p><a class="btn" data-bn="ফেসবুকের সকল পোস্ট দেখুন" data-en="View All Facebook Posts" href="https://www.facebook.com/uywso" rel="noopener" style="background:#1877F2" target="_blank">ফেসবুকের সকল পোস্ট দেখুন</a></p>
-</section></main><footer><img alt="Logo" src="logo.jpg"/><p data-bn="উজ্জীবন সোস্যাল অর্গানাইজেশন" data-en="Uzzibon Social Organisation">উজ্জীবন সোস্যাল অর্গানাইজেশন</p><p data-bn="সমাজ কল্যাণে নিবেদিত একটি অরাজনৈতিক স্বেচ্ছাসেবী সংগঠন।" data-en="A non-political voluntary organisation dedicated to social welfare.">সমাজ কল্যাণে নিবেদিত একটি অরাজনৈতিক স্বেচ্ছাসেবী সংগঠন।</p><p data-bn="© ২০২৬ সর্বস্বত্ব সংরক্ষিত।" data-en="© 2026 All rights reserved.">© ২০২৬ সর্বস্বত্ব সংরক্ষিত।</p></footer><script>function setLanguage(l){document.documentElement.lang=l;document.getElementById("bnBtn").setAttribute("aria-pressed",String(l==="bn"));document.getElementById("enBtn").setAttribute("aria-pressed",String(l==="en"));document.querySelectorAll("[data-bn]").forEach(e=>e.textContent=e.dataset[l]);try{localStorage.setItem("lang",l)}catch(e){}}try{setLanguage(localStorage.getItem("lang")==="en"?"en":"bn")}catch(e){}document.getElementById("bnBtn").addEventListener("click",()=>setLanguage("bn"));document.getElementById("enBtn").addEventListener("click",()=>setLanguage("en"));let pics=[2,3,6,7,10,1,4,5,8,11,12,13,14],i=0;function move(n){i=(i+n+pics.length)%pics.length;document.getElementById("slide").src="photo"+pics[i]+".jpg"}let timer=setInterval(()=>move(1),4500);function toggle(){if(timer){clearInterval(timer);timer=null;document.getElementById("pause").textContent="▶"}else{timer=setInterval(()=>move(1),4500);document.getElementById("pause").textContent="Ⅱ"}}</script><audio autoplay="" id="bgMusic" loop="" preload="metadata" src="mweb.mp3"></audio>
-<button aria-label="Play or pause music" aria-pressed="false" id="musicBtn" style="position:fixed;bottom:90px;right:20px;background:#075331;color:white;border:2px solid white;border-radius:50%;width:52px;height:52px;font-size:23px;cursor:pointer;z-index:9999;box-shadow:0 3px 12px #0004" type="button">🎵</button>
-<script>(()=>{const a=document.getElementById('bgMusic'),b=document.getElementById('musicBtn');a.volume=.35;const sync=()=>{b.textContent=a.paused?'🎵':'🔊';b.setAttribute('aria-pressed',String(!a.paused));};a.addEventListener('play',sync);a.addEventListener('pause',sync);b.addEventListener('click',()=>{if(a.paused)a.play().catch(sync);else a.pause();});a.play().catch(sync);})();</script>
+
+<iframe
+allowfullscreen
+height="800"
+width="500"
+loading="lazy"
+scrolling="no"
+title="Uzzibon Facebook Timeline"
+style="border:none;overflow:hidden;max-width:100%"
+src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fuywso&amp;tabs=timeline&amp;width=500&amp;height=800&amp;adapt_container_width=true">
+</iframe>
+
+<p>
+<a class="btn" style="background:#1877F2" href="https://www.facebook.com/uywso" target="_blank" rel="noopener" data-bn="ফেসবুকের সকল পোস্ট দেখুন" data-en="View All Facebook Posts">ফেসবুকের সকল পোস্ট দেখুন</a>
+</p>
+</section>
+
+</main>
+
+<footer>
+<img src="logo.jpg" alt="Logo">
+<p data-bn="উজ্জীবন সোস্যাল অর্গানাইজেশন" data-en="Uzzibon Social Organisation">উজ্জীবন সোস্যাল অর্গানাইজেশন</p>
+<p data-bn="সমাজ কল্যাণে নিবেদিত একটি অরাজনৈতিক স্বেচ্ছাসেবী সংগঠন।" data-en="A non-political voluntary organisation dedicated to social welfare.">সমাজ কল্যাণে নিবেদিত একটি অরাজনৈতিক স্বেচ্ছাসেবী সংগঠন।</p>
+<p data-bn="© ২০২৬ সর্বস্বত্ব সংরক্ষিত।" data-en="© 2026 All rights reserved.">© ২০২৬ সর্বস্বত্ব সংরক্ষিত।</p>
+</footer>
+
+<!-- DONATION PAGE -->
+
+<section id="donation-page" aria-labelledby="donate-title">
+
+<div class="donate-panel">
+
+<a href="#donation" data-bn="← ওয়েবসাইটে ফিরে যান" data-en="← Back to website">← ওয়েবসাইটে ফিরে যান</a>
+
+<div class="donate-head">
+<h2 id="donate-title" data-bn="উজ্জীবন সোস্যাল অর্গানাইজেশন" data-en="Uzzibon Social Organisation">উজ্জীবন সোস্যাল অর্গানাইজেশন</h2>
+<p data-bn="আপনার অনুদান, মানবতার জন্য সহায়তা।" data-en="Your donation supports humanity.">আপনার অনুদান, মানবতার জন্য সহায়তা।</p>
+</div>
+
+<h3 data-bn="অনুদানের পরিমাণ (টাকা)" data-en="Donation amount (BDT)">অনুদানের পরিমাণ (টাকা)</h3>
+
+<div class="donate-amounts">
+<button type="button" data-amount="100" aria-pressed="false">৳100</button>
+<button type="button" data-amount="200" aria-pressed="false">৳200</button>
+<button type="button" data-amount="500" aria-pressed="true">৳500</button>
+<button type="button" data-amount="1000" aria-pressed="false">৳1000</button>
+<button type="button" data-amount="2000" aria-pressed="false">৳2000</button>
+<button type="button" data-amount="5000" aria-pressed="false">৳5000</button>
+</div>
+
+<input id="donateAmount" type="number" min="1" step="1" value="500" aria-label="Donation amount in BDT">
+
+<p>bKash · Nagad · Rocket · Visa / Mastercard</p>
+
+<button class="donate-disabled" disabled data-bn="অটোমেটিক পেমেন্ট বন্ধ" data-en="Automatic payment unavailable">অটোমেটিক পেমেন্ট বন্ধ</button>
+
+<div class="donate-notice">
+
+<strong data-bn="বিশেষ বিজ্ঞপ্তি" data-en="Important notice">বিশেষ বিজ্ঞপ্তি</strong>
+
+<p data-bn="আপাতত আমাদের অটোমেটিক পেমেন্ট সেবা বন্ধ রয়েছে। অনুদান প্রদানের জন্য অনুগ্রহ করে আমাদের অফিসিয়াল ফেসবুক পেজে যোগাযোগ করুন।" data-en="Our automatic payment service is temporarily unavailable. To donate, please contact our official Facebook page.">আপাতত আমাদের অটোমেটিক পেমেন্ট সেবা বন্ধ রয়েছে। অনুদান প্রদানের জন্য অনুগ্রহ করে আমাদের অফিসিয়াল ফেসবুক পেজে যোগাযোগ করুন।</p>
+
+<a class="btn" href="https://www.facebook.com/uywso" target="_blank" rel="noopener" data-bn="Facebook-এ যোগাযোগ করুন" data-en="Contact us on Facebook">Facebook-এ যোগাযোগ করুন</a>
+
+</div>
+</div>
+</section>
+
+<!-- BACKGROUND MUSIC -->
+
+<audio id="bgMusic" autoplay loop preload="metadata" src="mweb.mp3"></audio>
+
+<button id="musicBtn" type="button" aria-label="Play or pause music" aria-pressed="false">🎵</button>
+
 <script>
-(()=>{const date=document.getElementById('uzzDate'),time=document.getElementById('uzzTime');function update(){const locale=document.documentElement.lang==='en'?'en-GB':'bn-BD';const now=new Date();date.textContent='\uD83D\uDCC5 '+new Intl.DateTimeFormat(locale,{timeZone:'Asia/Dhaka',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);time.textContent='\uD83D\uDD52 '+new Intl.DateTimeFormat(locale,{timeZone:'Asia/Dhaka',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).format(now);}update();setInterval(update,1000);new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();
-</script><style>#donation-page{display:none;position:fixed;inset:0;z-index:99999;background:#f5f8f3;overflow:auto;padding:24px 12px}#donation-page:target{display:block}#donation-page .donate-panel{max-width:540px;margin:20px auto;background:white;border-radius:16px;padding:24px;text-align:center;box-shadow:0 8px 30px #0002}#donation-page .donate-head{background:#075331;color:white;border-radius:12px;padding:20px}#donation-page .donate-notice{background:#fff5d8;border:1px solid #e6cc80;padding:18px;border-radius:10px;margin:20px 0}#donation-page .donate-amounts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}#donation-page .donate-amounts button{padding:10px 18px;border:1px solid #075331;border-radius:8px;background:white;color:#075331;cursor:pointer}#donation-page .donate-amounts button[aria-pressed=true]{background:#075331;color:white}#donation-page input{width:100%;padding:12px;border:1px solid #aaa;border-radius:8px;margin:10px 0;font:inherit}#donation-page .donate-disabled{padding:12px;border:0;border-radius:8px;background:#ddd;color:#555;width:100%;font:inherit}body:has(#donation-page:target){overflow:hidden}</style>
-<section id="donation-page" aria-labelledby="donate-title"><div class="donate-panel"><a href="#donation" data-bn="← ওয়েবসাইটে ফিরে যান" data-en="← Back to website">← ওয়েবসাইটে ফিরে যান</a><div class="donate-head"><h2 id="donate-title" data-bn="উজ্জীবন সোস্যাল অর্গানাইজেশন" data-en="Uzzibon Social Organisation">উজ্জীবন সোস্যাল অর্গানাইজেশন</h2><p data-bn="আপনার অনুদান, মানবতার জন্য সহায়তা।" data-en="Your donation supports humanity.">আপনার অনুদান, মানবতার জন্য সহায়তা।</p></div><h3 data-bn="অনুদানের পরিমাণ (টাকা)" data-en="Donation amount (BDT)">অনুদানের পরিমাণ (টাকা)</h3><div class="donate-amounts"><button type="button" data-amount="100" aria-pressed="false">৳100</button><button type="button" data-amount="200" aria-pressed="false">৳200</button><button type="button" data-amount="500" aria-pressed="true">৳500</button><button type="button" data-amount="1000" aria-pressed="false">৳1000</button><button type="button" data-amount="2000" aria-pressed="false">৳2000</button><button type="button" data-amount="5000" aria-pressed="false">৳5000</button></div><input id="donateAmount" type="number" min="1" step="1" value="500" aria-label="Donation amount in BDT"><p>bKash · Nagad · Rocket · Visa / Mastercard</p><button class="donate-disabled" disabled data-bn="অটোমেটিক পেমেন্ট বন্ধ" data-en="Automatic payment unavailable">অটোমেটিক পেমেন্ট বন্ধ</button><div class="donate-notice"><strong data-bn="বিশেষ বিজ্ঞপ্তি" data-en="Important notice">বিশেষ বিজ্ঞপ্তি</strong><p data-bn="আপাতত আমাদের অটোমেটিক পেমেন্ট সেবা বন্ধ রয়েছে। অনুদান প্রদানের জন্য অনুগ্রহ করে আমাদের অফিসিয়াল ফেসবুক পেজে যোগাযোগ করুন।" data-en="Our automatic payment service is temporarily unavailable. To donate, please contact our official Facebook page.">আপাতত আমাদের অটোমেটিক পেমেন্ট সেবা বন্ধ রয়েছে। অনুদান প্রদানের জন্য অনুগ্রহ করে আমাদের অফিসিয়াল ফেসবুক পেজে যোগাযোগ করুন।</p><a class="btn" href="https://www.facebook.com/uywso" target="_blank" rel="noopener" data-bn="Facebook-এ যোগাযোগ করুন" data-en="Contact us on Facebook">Facebook-এ যোগাযোগ করুন</a></div></div></section><script>(()=>{const a=document.getElementById('donateAmount'),bs=[...document.querySelectorAll('#donation-page [data-amount]')];function sync(){bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.amount===a.value)))}bs.forEach(b=>b.addEventListener('click',()=>{a.value=b.dataset.amount;sync()}));a.addEventListener('input',sync)})();</script><script>setLanguage(document.documentElement.lang==='en'?'en':'bn');</script></body></html>
+
+// WINTER BLANKET DISTRIBUTION PHOTOS
+
+const winterFiles = [
+"WhatsApp Image 2026-12-17 at 7.18.54 PM.jpeg",
+"WhatsApp Image 2026-12-17 at 7.18.55 PM (1).jpeg",
+"WhatsApp Image 2026-12-17 at 7.18.55 PM.jpeg",
+"WhatsApp Image 2026-12-17 at 7.18.56 PM.jpeg",
+"WhatsApp Image 2026-12-17 at 7.18.57 PM (1).jpeg",
+"WhatsApp Image 2026-12-17 at 7.18.57 PM (2).jpeg",
+"WhatsApp Image 2026-12-17 at 7.18.57 PM.jpeg",
+"WhatsApp Image 2026-12-17 at 7.18.58 PM.jpeg",
+"WhatsApp Image 2026-12-17 at 7.18.59 PM (1).jpeg",
+"WhatsApp Image 2026-12-17 at 7.18.59 PM.jpeg"
+];
+
+const winterGallery = document.getElementById("winterGallery");
+
+winterFiles.forEach((file,index)=>{
+const figure = document.createElement("figure");
+const link = document.createElement("a");
+const img = document.createElement("img");
+
+link.href = encodeURIComponent(file);
+link.target = "_blank";
+link.rel = "noopener";
+
+img.src = encodeURIComponent(file);
+img.alt = "কম্বল বিতরণ " + (index+1);
+img.loading = "lazy";
+
+link.appendChild(img);
+figure.appendChild(link);
+winterGallery.appendChild(figure);
+});
+
+// MAIN PHOTO GALLERY
+
+const galleryPhotos = [
+[1,"সামাজিক আয়োজন","Community gathering"],
+[2,"জাতীয় সমাজসেবা দিবস ২০২৩","National Social Services Day 2023"],
+[3,"সংগঠনের সদস্যবৃন্দ","Organisation members"],
+[4,"দোয়া মাহফিল","Prayer gathering"],
+[5,"ওয়াজ মাহফিল","Religious programme"],
+[6,"সামাজিক ও ধর্মীয় আয়োজন","Community and religious programme"],
+[7,"ক্রীড়া কার্যক্রম","Sports activities"],
+[8,"ফুটবল আয়োজন","Football gathering"],
+[10,"বিনামূল্যে চিকিৎসাসেবা","Free medical services"],
+[11,"স্বেচ্ছাসেবী কার্যক্রম","Volunteer activities"],
+[12,"সহায়তা কার্যক্রম","Relief activities"],
+[13,"সহায়তা সামগ্রী","Relief supplies"],
+[14,"মানবিক সহায়তা","Humanitarian assistance"]
+];
+
+const photoGallery = document.getElementById("photoGallery");
+
+galleryPhotos.forEach(([number,bn,en])=>{
+const figure = document.createElement("figure");
+const link = document.createElement("a");
+const img = document.createElement("img");
+const caption = document.createElement("figcaption");
+
+link.href = "photo"+number+".jpg";
+link.target = "_blank";
+link.rel = "noopener";
+
+img.src = "photo"+number+".jpg";
+img.alt = en;
+img.loading = "lazy";
+
+caption.dataset.bn = bn;
+caption.dataset.en = en;
+caption.textContent = bn;
+
+link.appendChild(img);
+figure.appendChild(link);
+figure.appendChild(caption);
+photoGallery.appendChild(figure);
+});
+
+// LANGUAGE SWITCH
+
+function setLanguage(l){
+document.documentElement.lang = l;
+
+document.getElementById("bnBtn").setAttribute("aria-pressed",String(l==="bn"));
+document.getElementById("enBtn").setAttribute("aria-pressed",String(l==="en"));
+
+document.querySelectorAll("[data-bn]").forEach(e=>{
+e.textContent = e.dataset[l];
+});
+
+try{
+localStorage.setItem("lang",l);
+}catch(e){}
+}
+
+let savedLanguage = "bn";
+
+try{
+savedLanguage = localStorage.getItem("lang")==="en"?"en":"bn";
+}catch(e){}
+
+setLanguage(savedLanguage);
+
+document.getElementById("bnBtn").addEventListener("click",()=>setLanguage("bn"));
+document.getElementById("enBtn").addEventListener("click",()=>setLanguage("en"));
+
+// AUTOMATIC PHOTO SLIDER
+
+let pics = [2,3,6,7,10,1,4,5,8,11,12,13,14];
+let i = 0;
+
+function move(n){
+i = (i+n+pics.length)%pics.length;
+document.getElementById("slide").src = "photo"+pics[i]+".jpg";
+}
+
+let timer = setInterval(()=>move(1),4500);
+
+function toggle(){
+if(timer){
+clearInterval(timer);
+timer = null;
+document.getElementById("pause").textContent = "▶";
+}else{
+timer = setInterval(()=>move(1),4500);
+document.getElementById("pause").textContent = "Ⅱ";
+}
+}
+
+// BACKGROUND MUSIC CONTROL
+
+(()=>{
+const a = document.getElementById("bgMusic");
+const b = document.getElementById("musicBtn");
+
+a.volume = .35;
+
+const sync = ()=>{
+b.textContent = a.paused?"🎵":"🔊";
+b.setAttribute("aria-pressed",String(!a.paused));
+};
+
+a.addEventListener("play",sync);
+a.addEventListener("pause",sync);
+
+b.addEventListener("click",()=>{
+if(a.paused){
+a.play().catch(sync);
+}else{
+a.pause();
+}
+});
+
+a.play().catch(sync);
+})();
+
+// LIVE BANGLADESH DATE AND TIME
+
+(()=>{
+const date = document.getElementById("uzzDate");
+const time = document.getElementById("uzzTime");
+
+function update(){
+const locale = document.documentElement.lang==="en"?"en-GB":"bn-BD";
+const now = new Date();
+
+date.textContent = "📅 "+new Intl.DateTimeFormat(locale,{
+timeZone:"Asia/Dhaka",
+weekday:"long",
+day:"numeric",
+month:"long",
+year:"numeric"
+}).format(now);
+
+time.textContent = "🕒 "+new Intl.DateTimeFormat(locale,{
+timeZone:"Asia/Dhaka",
+hour:"numeric",
+minute:"2-digit",
+second:"2-digit",
+hour12:true
+}).format(now);
+}
+
+update();
+setInterval(update,1000);
+
+new MutationObserver(update).observe(document.documentElement,{
+attributes:true,
+attributeFilter:["lang"]
+});
+})();
+
+// DONATION AMOUNT SELECTOR
+
+(()=>{
+const a = document.getElementById("donateAmount");
+const bs = [...document.querySelectorAll("#donation-page [data-amount]")];
+
+function sync(){
+bs.forEach(b=>{
+b.setAttribute("aria-pressed",String(b.dataset.amount===a.value));
+});
+}
+
+bs.forEach(b=>{
+b.addEventListener("click",()=>{
+a.value = b.dataset.amount;
+sync();
+});
+});
+
+a.addEventListener("input",sync);
+})();
+
+</script>
+
+</body>
+</html>
