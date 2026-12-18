@@ -231,32 +231,21 @@ src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.c
 <p data-bn="আপনার অনুদান, মানবতার জন্য সহায়তা।" data-en="Your donation supports humanity.">আপনার অনুদান, মানবতার জন্য সহায়তা।</p>
 </div>
 
-<h3 data-bn="অনুদানের পরিমাণ (টাকা)" data-en="Donation amount (BDT)">অনুদানের পরিমাণ (টাকা)</h3>
-
-<div class="donate-amounts">
-<button type="button" data-amount="100" aria-pressed="false">৳100</button>
-<button type="button" data-amount="200" aria-pressed="false">৳200</button>
-<button type="button" data-amount="500" aria-pressed="true">৳500</button>
-<button type="button" data-amount="1000" aria-pressed="false">৳1000</button>
-<button type="button" data-amount="2000" aria-pressed="false">৳2000</button>
-<button type="button" data-amount="5000" aria-pressed="false">৳5000</button>
-</div>
-
-<input id="donateAmount" type="number" min="1" step="1" value="500" aria-label="Donation amount in BDT">
-
-<p>bKash · Nagad · Rocket · Visa / Mastercard</p>
-
-<button class="donate-disabled" disabled data-bn="অটোমেটিক পেমেন্ট বন্ধ" data-en="Automatic payment unavailable">অটোমেটিক পেমেন্ট বন্ধ</button>
-
-<div class="donate-notice">
-
-<strong data-bn="বিশেষ বিজ্ঞপ্তি" data-en="Important notice">বিশেষ বিজ্ঞপ্তি</strong>
-
-<p data-bn="আপাতত আমাদের অটোমেটিক পেমেন্ট সেবা বন্ধ রয়েছে। অনুদান প্রদানের জন্য অনুগ্রহ করে আমাদের অফিসিয়াল ফেসবুক পেজে যোগাযোগ করুন।" data-en="Our automatic payment service is temporarily unavailable. To donate, please contact our official Facebook page.">আপাতত আমাদের অটোমেটিক পেমেন্ট সেবা বন্ধ রয়েছে। অনুদান প্রদানের জন্য অনুগ্রহ করে আমাদের অফিসিয়াল ফেসবুক পেজে যোগাযোগ করুন।</p>
-
-<a class="btn" href="https://www.facebook.com/uywso" target="_blank" rel="noopener" data-bn="Facebook-এ যোগাযোগ করুন" data-en="Contact us on Facebook">Facebook-এ যোগাযোগ করুন</a>
-
-</div>
+<h3 data-bn="পরীক্ষামূলক লাইভ অনুদান" data-en="Restricted live donation test">পরীক্ষামূলক লাইভ অনুদান</h3><div class="donate-notice"><span data-bn="শুধু অনুমোদিত পরীক্ষকের জন্য। ১০ টাকা আসল অর্থ কাটা হতে পারে। ব্যাংক সেটেলমেন্ট বর্তমানে বন্ধ।" data-en="Authorized testers only. BDT 10 may be charged in real money. Bank settlement is currently disabled.">শুধু অনুমোদিত পরীক্ষকের জন্য। ১০ টাকা আসল অর্থ কাটা হতে পারে। ব্যাংক সেটেলমেন্ট বর্তমানে বন্ধ।</span></div>
+<form method="post" action="https://uzzibon-payment.heyperit.workers.dev/create-payment" autocomplete="off">
+<label><span data-bn="অনুদানের পরিমাণ (টাকা)" data-en="Donation amount (BDT)">অনুদানের পরিমাণ (টাকা)</span><input id="donateAmount" name="amount" type="number" value="10" readonly required></label>
+<label><span data-bn="নাম" data-en="Full name">নাম</span><input name="name" type="text" maxlength="50" autocomplete="name" required></label>
+<label><span data-bn="ইমেইল" data-en="Email">ইমেইল</span><input name="email" type="email" maxlength="50" autocomplete="email" required></label>
+<label><span data-bn="মোবাইল নম্বর" data-en="Phone">মোবাইল নম্বর</span><input name="phone" type="tel" pattern="[+]?[0-9]{10,15}" autocomplete="tel" required></label>
+<label><span data-bn="ঠিকানা" data-en="Address">ঠিকানা</span><input name="address" type="text" maxlength="100" autocomplete="street-address" required></label>
+<label><span data-bn="শহর" data-en="City">শহর</span><input name="city" type="text" maxlength="50" required></label>
+<label><span data-bn="গোপন টেস্ট পাসওয়ার্ড" data-en="Private test key">গোপন টেস্ট পাসওয়ার্ড</span><input name="test_key" type="password" autocomplete="off" required></label>
+<p><span data-bn="পেমেন্টের জন্য নাম, যোগাযোগ ও ঠিকানা SSLCOMMERZ-এ পাঠানো হবে এবং অনুদানের রেকর্ড সংরক্ষিত হবে।" data-en="Your name, contact details and address will be sent to SSLCOMMERZ for payment, and a donation record will be stored.">পেমেন্টের জন্য নাম, যোগাযোগ ও ঠিকানা SSLCOMMERZ-এ পাঠানো হবে এবং অনুদানের রেকর্ড সংরক্ষিত হবে।</span></p>
+<label style="display:flex;align-items:flex-start;gap:8px;text-align:left"><input style="width:auto;margin:6px 0" type="checkbox" name="consent" value="yes" required><span data-bn="আমি ১০ টাকার বাস্তব পরীক্ষামূলক পেমেন্ট এবং তথ্য ব্যবহারে সম্মত।" data-en="I consent to the real BDT 10 test payment and use of my information.">আমি ১০ টাকার বাস্তব পরীক্ষামূলক পেমেন্ট এবং তথ্য ব্যবহারে সম্মত।</span></label>
+<button type="submit" disabled id="testPayButton" style="width:100%"><span data-bn="পেমেন্ট পরীক্ষা করুন" data-en="Test payment">পেমেন্ট পরীক্ষা করুন</span></button>
+<p id="testPayStatus" role="status"></p>
+</form>
+<a class="btn" href="https://www.facebook.com/uywso" target="_blank" rel="noopener"><span data-bn="ফেসবুকে যোগাযোগ" data-en="Contact on Facebook">ফেসবুকে যোগাযোগ</span></a>
 </div>
 </section>
 
@@ -483,6 +472,18 @@ sync();
 a.addEventListener("input",sync);
 })();
 
+// Enable the test form only after the operator enables the backend.
+// Health endpoint is cross-origin; do not rely on a browser health fetch.
+// Explicit operator switch: change false to true only after compliance and backend verification.
+const testFormEnabled = false;
+const testPayButton = document.getElementById("testPayButton");
+testPayButton.disabled = !testFormEnabled;
+const testPayStatus = document.getElementById("testPayStatus");
+function updateTestStatus(){
+ testPayStatus.textContent = testFormEnabled ? "" : (document.documentElement.lang === "en" ? "Test payment is not enabled yet." : "পরীক্ষামূলক পেমেন্ট এখনো চালু হয়নি।");
+}
+updateTestStatus();
+new MutationObserver(updateTestStatus).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 </script>
 
 </body>
