@@ -242,7 +242,7 @@ src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.c
 <label><span data-bn="গোপন টেস্ট পাসওয়ার্ড" data-en="Private test key">গোপন টেস্ট পাসওয়ার্ড</span><input name="test_key" type="password" autocomplete="off" required></label>
 <p><span data-bn="পেমেন্টের জন্য নাম, যোগাযোগ ও ঠিকানা SSLCOMMERZ-এ পাঠানো হবে এবং অনুদানের রেকর্ড সংরক্ষিত হবে।" data-en="Your name, contact details and address will be sent to SSLCOMMERZ for payment, and a donation record will be stored.">পেমেন্টের জন্য নাম, যোগাযোগ ও ঠিকানা SSLCOMMERZ-এ পাঠানো হবে এবং অনুদানের রেকর্ড সংরক্ষিত হবে।</span></p>
 <label style="display:flex;align-items:flex-start;gap:8px;text-align:left"><input style="width:auto;margin:6px 0" type="checkbox" name="consent" value="yes" required><span data-bn="আমি ১০ টাকার বাস্তব পরীক্ষামূলক পেমেন্ট এবং তথ্য ব্যবহারে সম্মত।" data-en="I consent to the real BDT 10 test payment and use of my information.">আমি ১০ টাকার বাস্তব পরীক্ষামূলক পেমেন্ট এবং তথ্য ব্যবহারে সম্মত।</span></label>
-<button type="submit" disabled id="testPayButton" style="width:100%"><span data-bn="পেমেন্ট পরীক্ষা করুন" data-en="Test payment">পেমেন্ট পরীক্ষা করুন</span></button>
+<button type="submit" id="testPayButton" style="width:100%"><span data-bn="পেমেন্ট পরীক্ষা করুন" data-en="Test payment">পেমেন্ট পরীক্ষা করুন</span></button>
 <p id="testPayStatus" role="status"></p>
 </form>
 <a class="btn" href="https://www.facebook.com/uywso" target="_blank" rel="noopener"><span data-bn="ফেসবুকে যোগাযোগ" data-en="Contact on Facebook">ফেসবুকে যোগাযোগ</span></a>
@@ -475,7 +475,7 @@ a.addEventListener("input",sync);
 // Enable the test form only after the operator enables the backend.
 // Health endpoint is cross-origin; do not rely on a browser health fetch.
 // Explicit operator switch: change false to true only after compliance and backend verification.
-const testFormEnabled = false;
+const testFormEnabled = true;
 const testPayButton = document.getElementById("testPayButton");
 testPayButton.disabled = !testFormEnabled;
 const testPayStatus = document.getElementById("testPayStatus");
