@@ -70,6 +70,23 @@ section{margin:12px;padding:20px 12px}
 #currencyPreview .currency-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
 #currencyPreview .currency-tile{background:white;border:1px solid #c6dbcc;border-radius:8px;padding:10px;overflow-wrap:anywhere}
 #currencyPreview small{display:block;color:#476052}
+#donation-page .donate-panel{max-width:540px;padding:0 18px 22px;text-align:left;overflow:hidden;box-shadow:0 4px 24px #0001}
+#donation-page .donate-panel>a:first-child{display:block;padding:14px 0;color:#075331}
+#donation-page .donate-head{background:#00863e;margin:0 -18px;border-radius:0;padding:24px 22px}
+#donation-page .donate-head h2{font-size:23px;line-height:1.4}
+#donation-page .payment-details{border:1px solid #e1e8e3;border-radius:10px;padding:16px;margin:16px 0;background:white}
+#donation-page #currencyPreview{background:white;border:0;padding:0;margin:18px 0}
+#currencyPreview .currency-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#f7f9f8;border:1px solid #e5eae6;border-radius:10px;padding:6px}
+#currencyPreview .currency-tile{margin:0;padding:10px 4px;color:#173c2c;min-height:58px;font-size:14px}
+#currencyPreview .currency-tile[aria-pressed=true]{background:#00863e!important;color:white;border-color:#00863e!important}
+#currencyPreview .currency-tile[aria-pressed=true] small{color:white}
+#donation-page input:not([type=checkbox]){background:#f7f9f8;border:1px solid #dce4df;margin:5px 0 13px}
+#donation-page .public-preview label{display:block;font-weight:600}
+#donation-page .donate-disabled{margin:8px 0;background:#00863e;color:white;opacity:.65}
+#donation-page .test-details{margin:20px 0;border-top:1px solid #e1e8e3;padding-top:12px}
+#donation-page .test-details summary{cursor:pointer;color:#075331}
+#donation-page .bank-details>div{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:5px 0}
+#donation-page .bank-details>div>span:last-child{border-bottom:1px solid #e1e8e3;min-height:24px}
 </style>
 </head>
 
@@ -230,10 +247,11 @@ src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.c
 <a href="#donation" data-bn="← ওয়েবসাইটে ফিরে যান" data-en="← Back to website">← ওয়েবসাইটে ফিরে যান</a>
 
 <div class="donate-head">
-<h2 id="donate-title" data-bn="উজ্জীবন সোস্যাল অর্গানাইজেশন" data-en="Uzzibon Social Organisation">উজ্জীবন সোস্যাল অর্গানাইজেশন</h2>
-<p data-bn="আপনার অনুদান, মানবতার জন্য সহায়তা।" data-en="Your donation supports humanity.">আপনার অনুদান, মানবতার জন্য সহায়তা।</p>
+<img src="logo.jpg" alt="Uzzibon logo" width="64" style="border-radius:50%">
+<h2 id="donate-title" data-bn="অংশ নিন উজ্জীবনের সকল কল্যাণমূলক কাজে" data-en="Support Uzzibon’s charitable work">অংশ নিন উজ্জীবনের সকল কল্যাণমূলক কাজে</h2>
+<p data-bn="আপনার অনুদানের মাধ্যমে অসহায় মানুষের পাশে দাঁড়ান।" data-en="Your donation helps us support people in need.">আপনার অনুদানের মাধ্যমে অসহায় মানুষের পাশে দাঁড়ান।</p>
 </div>
-
+<div class="payment-details"><strong data-bn="বিকাশ/নগদ মার্চেন্ট:" data-en="bKash/Nagad merchant:">বিকাশ/নগদ মার্চেন্ট:</strong> <span></span></div>
 <div id="currencyPreview">
 <h3 data-bn="আন্তর্জাতিক অনুদান" data-en="International donations">আন্তর্জাতিক অনুদান</h3>
 <p id="visitorCountry" role="status"></p>
@@ -241,16 +259,26 @@ src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.c
 <select id="countryChoice" style="width:100%;padding:12px;border:1px solid #aaa;border-radius:8px;font:inherit"></select>
 <p data-bn="সম্ভাব্য অনুদানের পরিমাণ (শুধু মূল্য প্রদর্শন)" data-en="Suggested donations (price preview only)">সম্ভাব্য অনুদানের পরিমাণ (শুধু মূল্য প্রদর্শন)</p>
 <div class="currency-grid">
-<button type="button" class="currency-tile" data-choice="100" style="color:#075331;margin:0"><strong data-preview="100"></strong><small data-base="100"></small></button>
-<button type="button" class="currency-tile" data-choice="500" style="color:#075331;margin:0"><strong data-preview="500"></strong><small data-base="500"></small></button>
-<button type="button" class="currency-tile" data-choice="1000" style="color:#075331;margin:0"><strong data-preview="1000"></strong><small data-base="1000"></small></button>
-<button type="button" class="currency-tile" data-choice="5000" style="color:#075331;margin:0"><strong data-preview="5000"></strong><small data-base="5000"></small></button>
-</div>
-<label for="previewAmount" data-bn="নিজের পছন্দের পরিমাণ (BDT)" data-en="Custom amount (BDT)">নিজের পছন্দের পরিমাণ (BDT)</label><input id="previewAmount" type="number" min="100" step="1" value="1000">
+<button type="button" class="currency-tile" data-choice="50000"><strong data-preview="50000"></strong><small data-base="50000"></small></button>
+<button type="button" class="currency-tile" data-choice="10000"><strong data-preview="10000"></strong><small data-base="10000"></small></button>
+<button type="button" class="currency-tile" data-choice="5000"><strong data-preview="5000"></strong><small data-base="5000"></small></button>
+<button type="button" class="currency-tile" data-choice="1000"><strong data-preview="1000"></strong><small data-base="1000"></small></button>
+<button type="button" class="currency-tile" data-choice="100"><strong data-preview="100"></strong><small data-base="100"></small></button>
+<button type="button" class="currency-tile" id="customChoice" data-bn="যে কোনো পরিমাণ" data-en="Custom amount">যে কোনো পরিমাণ</button></div>
+<label for="previewAmount" data-bn="পরিমাণ (BDT) *" data-en="Amount (BDT) *">পরিমাণ (BDT) *</label><input id="previewAmount" type="number" min="100" step="1" value="5000" required>
 <div style="padding:14px;background:white;border-radius:10px"><small data-bn="মোট সম্ভাব্য অনুদান" data-en="Total estimated donation">মোট সম্ভাব্য অনুদান</small><strong id="previewTotal" style="font-size:28px;color:#075331"></strong></div><p id="currencyRateStatus" role="status"></p>
 <small data-bn="প্রকৃত পেমেন্ট বাংলাদেশি টাকায় হবে। কার্ড প্রদানকারী ব্যাংকের হার ও ফি ভিন্ন হতে পারে।" data-en="Actual payment is in BDT. Your card issuer's exchange rate and fees may differ.">প্রকৃত পেমেন্ট বাংলাদেশি টাকায় হবে। কার্ড প্রদানকারী ব্যাংকের হার ও ফি ভিন্ন হতে পারে।</small>
 <p data-bn="সাধারণ অনলাইন অনুদান এখনো চালু হয়নি।" data-en="Public online donations are not yet enabled.">সাধারণ অনলাইন অনুদান এখনো চালু হয়নি।</p>
 </div>
+<div class="public-preview">
+<label><span data-bn="আপনার নাম" data-en="Your name">আপনার নাম</span><input type="text" autocomplete="name"></label>
+<label><span data-bn="মোবাইল নম্বর" data-en="Mobile number">মোবাইল নম্বর</span><input type="tel" autocomplete="tel"></label>
+<label><span data-bn="ইমেইল" data-en="Email">ইমেইল</span><input type="email" autocomplete="email"></label>
+<label><span data-bn="অন্য কারো পক্ষ থেকে দান করলে তার নাম" data-en="Donating on behalf of (optional)">অন্য কারো পক্ষ থেকে দান করলে তার নাম</span><input type="text"></label>
+<strong data-bn="পেমেন্ট মেথড" data-en="Payment method">পেমেন্ট মেথড</strong><div class="payment-details"><span style="color:#00863e">●</span> <strong style="color:#235497">SSLCOMMERZ</strong></div>
+<button type="button" disabled class="donate-disabled" data-bn="দান করুন (এখনো চালু হয়নি)" data-en="Donate (not yet enabled)">দান করুন (এখনো চালু হয়নি)</button>
+</div>
+<details class="test-details"><summary data-bn="অনুমোদিত পরীক্ষকদের জন্য" data-en="Authorized testers only">অনুমোদিত পরীক্ষকদের জন্য</summary>
 <h3 data-bn="পরীক্ষামূলক লাইভ অনুদান" data-en="Restricted live donation test">পরীক্ষামূলক লাইভ অনুদান</h3><div class="donate-notice"><span data-bn="শুধু অনুমোদিত পরীক্ষকের জন্য। ১০ টাকা আসল অর্থ কাটা হতে পারে। ব্যাংক সেটেলমেন্ট বর্তমানে বন্ধ।" data-en="Authorized testers only. BDT 10 may be charged in real money. Bank settlement is currently disabled.">শুধু অনুমোদিত পরীক্ষকের জন্য। ১০ টাকা আসল অর্থ কাটা হতে পারে। ব্যাংক সেটেলমেন্ট বর্তমানে বন্ধ।</span></div>
 <form method="post" action="https://uzzibon-payment.heyperit.workers.dev/create-payment" autocomplete="off">
 <label><span data-bn="অনুদানের পরিমাণ (টাকা)" data-en="Donation amount (BDT)">অনুদানের পরিমাণ (টাকা)</span><input id="donateAmount" name="amount" type="number" value="10" readonly required></label>
@@ -264,7 +292,9 @@ src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.c
 <label style="display:flex;align-items:flex-start;gap:8px;text-align:left"><input style="width:auto;margin:6px 0" type="checkbox" name="consent" value="yes" required><span data-bn="আমি ১০ টাকার বাস্তব পরীক্ষামূলক পেমেন্ট এবং তথ্য ব্যবহারে সম্মত।" data-en="I consent to the real BDT 10 test payment and use of my information.">আমি ১০ টাকার বাস্তব পরীক্ষামূলক পেমেন্ট এবং তথ্য ব্যবহারে সম্মত।</span></label>
 <button type="submit" id="testPayButton" style="width:100%"><span data-bn="পেমেন্ট পরীক্ষা করুন" data-en="Test payment">পেমেন্ট পরীক্ষা করুন</span></button>
 <p id="testPayStatus" role="status"></p>
-</form>
+</form></details>
+<div class="payment-details bank-details"><h3 data-bn="ব্যাংকের মাধ্যমে অনুদান" data-en="Bank donations">ব্যাংকের মাধ্যমে অনুদান</h3>
+<div><span data-bn="ব্যাংক:" data-en="Bank:">ব্যাংক:</span><span></span></div><div><span data-bn="অ্যাকাউন্টের নাম:" data-en="Account name:">অ্যাকাউন্টের নাম:</span><span></span></div><div><span data-bn="শাখা:" data-en="Branch:">শাখা:</span><span></span></div><div><span data-bn="অ্যাকাউন্ট নম্বর:" data-en="Account number:">অ্যাকাউন্ট নম্বর:</span><span></span></div><div><span data-bn="রাউটিং নম্বর:" data-en="Routing number:">রাউটিং নম্বর:</span><span></span></div><div><span data-bn="সুইফট কোড:" data-en="SWIFT code:">সুইফট কোড:</span><span></span></div></div>
 <a class="btn" href="https://www.facebook.com/uywso" target="_blank" rel="noopener"><span data-bn="ফেসবুকে যোগাযোগ" data-en="Contact on Facebook">ফেসবুকে যোগাযোগ</span></a>
 </div>
 </section>
@@ -546,7 +576,8 @@ new MutationObserver(updateTestStatus).observe(document.documentElement,{attribu
  function onOpen(){if(location.hash==="#donation-page")load();}
  window.addEventListener("hashchange",onOpen);
  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
- render();onOpen();
+ document.getElementById("customChoice").addEventListener("click",()=>{custom.value="";custom.focus();render();});
+  render();onOpen();
 })();
 
 </script>
