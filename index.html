@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -67,6 +66,10 @@ body:has(#donation-page:target){overflow:hidden}
 nav{position:static}
 section{margin:12px;padding:20px 12px}
 }
+#currencyPreview{background:#edf4ee;border:1px solid #c6dbcc;border-radius:12px;padding:16px;margin:18px 0}
+#currencyPreview .currency-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+#currencyPreview .currency-tile{background:white;border:1px solid #c6dbcc;border-radius:8px;padding:10px;overflow-wrap:anywhere}
+#currencyPreview small{display:block;color:#476052}
 </style>
 </head>
 
@@ -81,7 +84,7 @@ section{margin:12px;padding:20px 12px}
 <div class="language">
 <button id="bnBtn" type="button">বাংলা</button>
 <button id="enBtn" type="button">English</button>
-<a class="btn top-donate" href="#donation-page">♥ Donate</a>
+<a class="btn top-donate" href="#donation-page" data-bn="♥ অনুদান" data-en="♥ Donate">♥ অনুদান</a>
 </div>
 
 <img src="logo.jpg" alt="Uzzibon logo">
@@ -231,6 +234,23 @@ src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.c
 <p data-bn="আপনার অনুদান, মানবতার জন্য সহায়তা।" data-en="Your donation supports humanity.">আপনার অনুদান, মানবতার জন্য সহায়তা।</p>
 </div>
 
+<div id="currencyPreview">
+<h3 data-bn="আন্তর্জাতিক অনুদান" data-en="International donations">আন্তর্জাতিক অনুদান</h3>
+<p id="visitorCountry" role="status"></p>
+<label for="countryChoice" data-bn="দেশ / মুদ্রা পরিবর্তন করুন" data-en="Change country / currency">দেশ / মুদ্রা পরিবর্তন করুন</label>
+<select id="countryChoice" style="width:100%;padding:12px;border:1px solid #aaa;border-radius:8px;font:inherit"></select>
+<p data-bn="সম্ভাব্য অনুদানের পরিমাণ (শুধু মূল্য প্রদর্শন)" data-en="Suggested donations (price preview only)">সম্ভাব্য অনুদানের পরিমাণ (শুধু মূল্য প্রদর্শন)</p>
+<div class="currency-grid">
+<button type="button" class="currency-tile" data-choice="100" style="color:#075331;margin:0"><strong data-preview="100"></strong><small data-base="100"></small></button>
+<button type="button" class="currency-tile" data-choice="500" style="color:#075331;margin:0"><strong data-preview="500"></strong><small data-base="500"></small></button>
+<button type="button" class="currency-tile" data-choice="1000" style="color:#075331;margin:0"><strong data-preview="1000"></strong><small data-base="1000"></small></button>
+<button type="button" class="currency-tile" data-choice="5000" style="color:#075331;margin:0"><strong data-preview="5000"></strong><small data-base="5000"></small></button>
+</div>
+<label for="previewAmount" data-bn="নিজের পছন্দের পরিমাণ (BDT)" data-en="Custom amount (BDT)">নিজের পছন্দের পরিমাণ (BDT)</label><input id="previewAmount" type="number" min="100" step="1" value="1000">
+<div style="padding:14px;background:white;border-radius:10px"><small data-bn="মোট সম্ভাব্য অনুদান" data-en="Total estimated donation">মোট সম্ভাব্য অনুদান</small><strong id="previewTotal" style="font-size:28px;color:#075331"></strong></div><p id="currencyRateStatus" role="status"></p>
+<small data-bn="প্রকৃত পেমেন্ট বাংলাদেশি টাকায় হবে। কার্ড প্রদানকারী ব্যাংকের হার ও ফি ভিন্ন হতে পারে।" data-en="Actual payment is in BDT. Your card issuer's exchange rate and fees may differ.">প্রকৃত পেমেন্ট বাংলাদেশি টাকায় হবে। কার্ড প্রদানকারী ব্যাংকের হার ও ফি ভিন্ন হতে পারে।</small>
+<p data-bn="সাধারণ অনলাইন অনুদান এখনো চালু হয়নি।" data-en="Public online donations are not yet enabled.">সাধারণ অনলাইন অনুদান এখনো চালু হয়নি।</p>
+</div>
 <h3 data-bn="পরীক্ষামূলক লাইভ অনুদান" data-en="Restricted live donation test">পরীক্ষামূলক লাইভ অনুদান</h3><div class="donate-notice"><span data-bn="শুধু অনুমোদিত পরীক্ষকের জন্য। ১০ টাকা আসল অর্থ কাটা হতে পারে। ব্যাংক সেটেলমেন্ট বর্তমানে বন্ধ।" data-en="Authorized testers only. BDT 10 may be charged in real money. Bank settlement is currently disabled.">শুধু অনুমোদিত পরীক্ষকের জন্য। ১০ টাকা আসল অর্থ কাটা হতে পারে। ব্যাংক সেটেলমেন্ট বর্তমানে বন্ধ।</span></div>
 <form method="post" action="https://uzzibon-payment.heyperit.workers.dev/create-payment" autocomplete="off">
 <label><span data-bn="অনুদানের পরিমাণ (টাকা)" data-en="Donation amount (BDT)">অনুদানের পরিমাণ (টাকা)</span><input id="donateAmount" name="amount" type="number" value="10" readonly required></label>
@@ -484,6 +504,51 @@ function updateTestStatus(){
 }
 updateTestStatus();
 new MutationObserver(updateTestStatus).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+
+// Country and currency preview; never changes the amount submitted to the gateway.
+(()=>{
+ const endpoint="https://uzzibon-payment.heyperit.workers.dev/country";
+ let info=null, state="loading", started=false, rates=null, rateDate=null, manual=false;
+ const countries={"AC": "SHP", "AD": "EUR", "AE": "AED", "AF": "AFN", "AG": "XCD", "AI": "XCD", "AL": "ALL", "AM": "AMD", "AO": "AOA", "AR": "ARS", "AS": "USD", "AT": "EUR", "AU": "AUD", "AW": "AWG", "AX": "EUR", "AZ": "AZN", "BA": "BAM", "BB": "BBD", "BD": "BDT", "BE": "EUR", "BF": "XOF", "BG": "BGN", "BH": "BHD", "BI": "BIF", "BJ": "XOF", "BL": "EUR", "BM": "BMD", "BN": "BND", "BO": "BOB", "BQ": "USD", "BR": "BRL", "BS": "BSD", "BT": "INR", "BV": "NOK", "BW": "BWP", "BY": "BYN", "BZ": "BZD", "CA": "CAD", "CC": "AUD", "CD": "CDF", "CF": "XAF", "CG": "XAF", "CH": "CHF", "CI": "XOF", "CK": "NZD", "CL": "CLP", "CM": "XAF", "CN": "CNY", "CO": "COP", "CR": "CRC", "CU": "CUP", "CV": "CVE", "CW": "XCG", "CX": "AUD", "CY": "EUR", "CZ": "CZK", "DE": "EUR", "DG": "USD", "DJ": "DJF", "DK": "DKK", "DM": "XCD", "DO": "DOP", "DZ": "DZD", "EA": "EUR", "EC": "USD", "EE": "EUR", "EG": "EGP", "EH": "MAD", "ER": "ERN", "ES": "EUR", "ET": "ETB", "EU": "EUR", "FI": "EUR", "FJ": "FJD", "FK": "FKP", "FM": "USD", "FO": "DKK", "FR": "EUR", "GA": "XAF", "GB": "GBP", "GD": "XCD", "GE": "GEL", "GF": "EUR", "GG": "GBP", "GH": "GHS", "GI": "GIP", "GL": "DKK", "GM": "GMD", "GN": "GNF", "GP": "EUR", "GQ": "XAF", "GR": "EUR", "GS": "GBP", "GT": "GTQ", "GU": "USD", "GW": "XOF", "GY": "GYD", "HK": "HKD", "HM": "AUD", "HN": "HNL", "HR": "EUR", "HT": "HTG", "HU": "HUF", "IC": "EUR", "ID": "IDR", "IE": "EUR", "IL": "ILS", "IM": "GBP", "IN": "INR", "IO": "USD", "IQ": "IQD", "IR": "IRR", "IS": "ISK", "IT": "EUR", "JE": "GBP", "JM": "JMD", "JO": "JOD", "JP": "JPY", "KE": "KES", "KG": "KGS", "KH": "KHR", "KI": "AUD", "KM": "KMF", "KN": "XCD", "KP": "KPW", "KR": "KRW", "KW": "KWD", "KY": "KYD", "KZ": "KZT", "LA": "LAK", "LB": "LBP", "LC": "XCD", "LI": "CHF", "LK": "LKR", "LR": "LRD", "LS": "ZAR", "LT": "EUR", "LU": "EUR", "LV": "EUR", "LY": "LYD", "MA": "MAD", "MC": "EUR", "MD": "MDL", "ME": "EUR", "MF": "EUR", "MG": "MGA", "MH": "USD", "MK": "MKD", "ML": "XOF", "MM": "MMK", "MN": "MNT", "MO": "MOP", "MP": "USD", "MQ": "EUR", "MR": "MRU", "MS": "XCD", "MT": "EUR", "MU": "MUR", "MV": "MVR", "MW": "MWK", "MX": "MXN", "MY": "MYR", "MZ": "MZN", "NA": "ZAR", "NC": "XPF", "NE": "XOF", "NF": "AUD", "NG": "NGN", "NI": "NIO", "NL": "EUR", "NO": "NOK", "NP": "NPR", "NR": "AUD", "NU": "NZD", "NZ": "NZD", "OM": "OMR", "PA": "PAB", "PE": "PEN", "PF": "XPF", "PG": "PGK", "PH": "PHP", "PK": "PKR", "PL": "PLN", "PM": "EUR", "PN": "NZD", "PR": "USD", "PS": "ILS", "PT": "EUR", "PW": "USD", "PY": "PYG", "QA": "QAR", "RE": "EUR", "RO": "RON", "RS": "RSD", "RU": "RUB", "RW": "RWF", "SA": "SAR", "SB": "SBD", "SC": "SCR", "SD": "SDG", "SE": "SEK", "SG": "SGD", "SH": "SHP", "SI": "EUR", "SJ": "NOK", "SK": "EUR", "SL": "SLE", "SM": "EUR", "SN": "XOF", "SO": "SOS", "SR": "SRD", "SS": "SSP", "ST": "STN", "SV": "USD", "SX": "XCG", "SY": "SYP", "SZ": "SZL", "TA": "GBP", "TC": "USD", "TD": "XAF", "TF": "EUR", "TG": "XOF", "TH": "THB", "TJ": "TJS", "TK": "NZD", "TL": "USD", "TM": "TMT", "TN": "TND", "TO": "TOP", "TR": "TRY", "TT": "TTD", "TV": "AUD", "TW": "TWD", "TZ": "TZS", "UA": "UAH", "UG": "UGX", "UM": "USD", "US": "USD", "UY": "UYU", "UZ": "UZS", "VA": "EUR", "VC": "XCD", "VE": "VES", "VG": "USD", "VI": "USD", "VN": "VND", "VU": "VUV", "WF": "XPF", "WS": "WST", "XK": "EUR", "YE": "YER", "YT": "EUR", "ZA": "ZAR", "ZM": "ZMW", "ZW": "USD"};
+ const select=document.getElementById("countryChoice");
+ const custom=document.getElementById("previewAmount");
+ const lang=()=>document.documentElement.lang==="en"?"en":"bn";
+ const tr=(bn,en)=>lang()==="en"?en:bn;
+ const money=(n,c)=>new Intl.NumberFormat(lang()==="en"?"en-GB":"bn-BD",{style:"currency",currency:c,currencyDisplay:"symbol"}).format(n);
+ function render(){
+  const country=select.value || info?.country;
+  const chosen=countries[country] || "BDT";
+  const chosenRate=chosen==="BDT"?1:(rates?.[chosen] ?? (info?.currency===chosen?info.rate:null));
+  const known=typeof country==="string" && /^[A-Z]{2}$/.test(country) && !["XX","T1"].includes(country);
+  let name=country;
+  if(known){try{name=new Intl.DisplayNames([lang()],{type:"region"}).of(country);}catch(e){}}
+  const flag=known?String.fromCodePoint(...[...country].map(c=>127397+c.charCodeAt(0))):"";
+  document.getElementById("visitorCountry").textContent=known?flag+" "+name+" · "+chosen:tr("দেশ শনাক্ত করা যায়নি","Country not detected");
+  const valid=Number.isFinite(chosenRate) && chosenRate>0;
+  const currency=valid?chosen:"BDT", rate=valid?chosenRate:1;
+  document.getElementById("previewTotal").textContent=custom.validity.valid && custom.value ? (currency!=="BDT"?"≈ ":"")+money(Number(custom.value)*rate,currency):"—";
+  document.querySelectorAll("[data-choice]").forEach(b=>{const active=b.dataset.choice===custom.value;b.setAttribute("aria-pressed",String(active));b.style.borderColor=active?"#075331":"#c6dbcc";b.style.background=active?"#d9efdf":"white";});
+  document.querySelectorAll("[data-preview]").forEach(e=>{e.textContent=(currency!=="BDT"?"≈ ":"")+money(Number(e.dataset.preview)*rate,currency);});
+  document.querySelectorAll("[data-base]").forEach(e=>{e.textContent=money(Number(e.dataset.base),"BDT");});
+  const status=document.getElementById("currencyRateStatus");
+  status.textContent=state==="loading"?tr("মুদ্রার তথ্য লোড হচ্ছে…","Loading currency information…"):!valid?tr("মুদ্রার হার পাওয়া যায়নি; বাংলাদেশি টাকা দেখানো হচ্ছে।","Exchange rate unavailable; showing BDT."):currency==="BDT"?tr("বাংলাদেশি টাকা (BDT)","Bangladeshi taka (BDT)"):tr("আনুমানিক হার · ExchangeRate-API","Indicative rate · ExchangeRate-API");
+  if(valid && currency!=="BDT" && (rateDate || info?.updated)) status.textContent+=" · "+(rateDate || info.updated);
+ }
+ async function load(){
+  if(started)return; started=true; render();
+  const controller=new AbortController(); const timeout=setTimeout(()=>controller.abort(),10000);
+  try{const r=await fetch(endpoint,{signal:controller.signal,credentials:"omit",cache:"no-store"});if(!r.ok)throw Error("Currency unavailable");info=await r.json();if(!manual && countries[info.country])select.value=info.country;state="ready";}catch(e){state="error";}finally{clearTimeout(timeout);render();}
+ }
+ function populate(){const old=select.value;const names=new Intl.DisplayNames([lang()],{type:"region"});select.replaceChildren();Object.keys(countries).sort((a,b)=>names.of(a).localeCompare(names.of(b),lang())).forEach(code=>{const o=document.createElement("option");o.value=code;o.textContent=String.fromCodePoint(...[...code].map(c=>127397+c.charCodeAt(0)))+" "+names.of(code)+" — "+countries[code];select.append(o);});select.value=old||"BD";}
+ async function loadRates(){if(rates)return;state="loading";render();try{const r=await fetch("https://open.er-api.com/v6/latest/BDT",{signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error();const d=await r.json();if(d.result!=="success"||d.base_code!=="BDT")throw Error();rates=d.rates;rateDate=d.time_last_update_utc;state="ready";}catch(e){state="error";}render();}
+ populate();select.addEventListener("change",()=>{manual=true;render();if(countries[select.value]!=="BDT")loadRates();});custom.addEventListener("input",render);document.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>{custom.value=b.dataset.choice;render();}));
+ new MutationObserver(populate).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+ function onOpen(){if(location.hash==="#donation-page")load();}
+ window.addEventListener("hashchange",onOpen);
+ new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+ render();onOpen();
+})();
+
 </script>
 
 </body>
