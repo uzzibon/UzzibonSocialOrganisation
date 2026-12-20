@@ -83,8 +83,6 @@ section{margin:12px;padding:20px 12px}
 #donation-page input:not([type=checkbox]){background:#f7f9f8;border:1px solid #dce4df;margin:5px 0 13px}
 #donation-page .public-preview label{display:block;font-weight:600}
 #donation-page .donate-disabled{margin:8px 0;background:#00863e;color:white;opacity:.65}
-#donation-page .test-details{margin:20px 0;border-top:1px solid #e1e8e3;padding-top:12px}
-#donation-page .test-details summary{cursor:pointer;color:#075331}
 #donation-page .bank-details>div{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:5px 0}
 #donation-page .bank-details>div>span:last-child{border-bottom:1px solid #e1e8e3;min-height:24px}
 
@@ -288,21 +286,7 @@ src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.c
 <div class="policy-links"><button type="button" class="policy-link" data-policy="privacy" data-bn="গোপনীয়তা নীতিমালা" data-en="Privacy Policy">গোপনীয়তা নীতিমালা</button><button type="button" class="policy-link" data-policy="terms" data-bn="শর্তাবলি" data-en="Terms &amp; Conditions">শর্তাবলি</button><button type="button" class="policy-link" data-policy="refund" data-bn="অনুদান ফেরত নীতিমালা" data-en="Refund Policy">অনুদান ফেরত নীতিমালা</button></div><label style="display:flex;gap:8px"><input style="width:auto" type="checkbox" name="consent" value="yes" required><span data-bn="আমি অনুদান ও তথ্য ব্যবহারে সম্মত।" data-en="I consent to the donation and use of my information.">আমি অনুদান ও তথ্য ব্যবহারে সম্মত।</span></label>
 <label style="display:flex;gap:8px"><input style="width:auto" type="checkbox" name="policy_consent" value="yes" required><span data-bn="আমি নীতিমালা ও শর্তাবলি পড়েছি এবং সম্মত।" data-en="I agree to the policies and terms.">আমি নীতিমালা ও শর্তাবলি পড়েছি এবং সম্মত।</span></label>
 <button id="publicPayButton" type="submit" disabled style="width:100%;background:#00863e" data-bn="দান করুন" data-en="Donate">দান করুন</button></form>
-<details class="test-details"><summary data-bn="অনুমোদিত পরীক্ষকদের জন্য" data-en="Authorized testers only">অনুমোদিত পরীক্ষকদের জন্য</summary>
-<h3 data-bn="পরীক্ষামূলক লাইভ অনুদান" data-en="Restricted live donation test">পরীক্ষামূলক লাইভ অনুদান</h3><div class="donate-notice"><span data-bn="শুধু অনুমোদিত পরীক্ষকের জন্য। ১০ টাকা আসল অর্থ কাটা হতে পারে। সেটেলমেন্টের অবস্থা মার্চেন্ট প্যানেলে যাচাই করুন।" data-en="Authorized testers only. BDT 10 may be charged in real money. Check settlement status in the merchant panel.">শুধু অনুমোদিত পরীক্ষকের জন্য। ১০ টাকা আসল অর্থ কাটা হতে পারে। সেটেলমেন্টের অবস্থা মার্চেন্ট প্যানেলে যাচাই করুন।</span></div>
-<form method="post" action="https://uzzibon-payment.heyperit.workers.dev/create-payment" autocomplete="off">
-<label><span data-bn="অনুদানের পরিমাণ (টাকা)" data-en="Donation amount (BDT)">অনুদানের পরিমাণ (টাকা)</span><input id="donateAmount" name="amount" type="number" value="10" readonly required></label>
-<label><span data-bn="নাম" data-en="Full name">নাম</span><input name="name" type="text" maxlength="50" autocomplete="name" required></label>
-<label><span data-bn="ইমেইল" data-en="Email">ইমেইল</span><input name="email" type="email" maxlength="50" autocomplete="email" required></label>
-<label><span data-bn="মোবাইল নম্বর" data-en="Phone">মোবাইল নম্বর</span><input name="phone" type="tel" pattern="[+]?[0-9]{10,15}" autocomplete="tel" required></label>
-<label><span data-bn="ঠিকানা" data-en="Address">ঠিকানা</span><input name="address" type="text" maxlength="100" autocomplete="street-address" required></label>
-<label><span data-bn="শহর" data-en="City">শহর</span><input name="city" type="text" maxlength="50" required></label>
-<label><span data-bn="গোপন টেস্ট পাসওয়ার্ড" data-en="Private test key">গোপন টেস্ট পাসওয়ার্ড</span><input name="test_key" type="password" autocomplete="off" required></label>
-<p><span data-bn="পেমেন্টের জন্য নাম, যোগাযোগ ও ঠিকানা SSLCOMMERZ-এ পাঠানো হবে এবং অনুদানের রেকর্ড সংরক্ষিত হবে।" data-en="Your name, contact details and address will be sent to SSLCOMMERZ for payment, and a donation record will be stored.">পেমেন্টের জন্য নাম, যোগাযোগ ও ঠিকানা SSLCOMMERZ-এ পাঠানো হবে এবং অনুদানের রেকর্ড সংরক্ষিত হবে।</span></p>
-<label style="display:flex;align-items:flex-start;gap:8px;text-align:left"><input style="width:auto;margin:6px 0" type="checkbox" name="consent" value="yes" required><span data-bn="আমি ১০ টাকার বাস্তব পরীক্ষামূলক পেমেন্ট এবং তথ্য ব্যবহারে সম্মত।" data-en="I consent to the real BDT 10 test payment and use of my information.">আমি ১০ টাকার বাস্তব পরীক্ষামূলক পেমেন্ট এবং তথ্য ব্যবহারে সম্মত।</span></label>
-<div class="policy-links"><button type="button" class="policy-link" data-policy="privacy" data-bn="গোপনীয়তা নীতিমালা" data-en="Privacy Policy">গোপনীয়তা নীতিমালা</button><button type="button" class="policy-link" data-policy="terms" data-bn="শর্তাবলি" data-en="Terms &amp; Conditions">শর্তাবলি</button><button type="button" class="policy-link" data-policy="refund" data-bn="অনুদান ফেরত নীতিমালা" data-en="Refund Policy">অনুদান ফেরত নীতিমালা</button></div><label style="display:flex;gap:8px;align-items:flex-start"><input style="width:auto" type="checkbox" required name="policy_consent" value="yes"><span data-bn="আমি নীতিমালা ও শর্তাবলি পড়েছি এবং সম্মত।" data-en="I have read and agree to the policies and terms.">আমি নীতিমালা ও শর্তাবলি পড়েছি এবং সম্মত।</span></label><button type="submit" id="testPayButton" style="width:100%"><span data-bn="পেমেন্ট পরীক্ষা করুন" data-en="Test payment">পেমেন্ট পরীক্ষা করুন</span></button>
-<p id="testPayStatus" role="status"></p>
-</form></details>
+
 <div class="payment-details bank-details"><h3 data-bn="ব্যাংকের মাধ্যমে অনুদান" data-en="Bank donations">ব্যাংকের মাধ্যমে অনুদান</h3>
 <div><span data-bn="ব্যাংক:" data-en="Bank:">ব্যাংক:</span><span></span></div><div><span data-bn="অ্যাকাউন্টের নাম:" data-en="Account name:">অ্যাকাউন্টের নাম:</span><span></span></div><div><span data-bn="শাখা:" data-en="Branch:">শাখা:</span><span></span></div><div><span data-bn="অ্যাকাউন্ট নম্বর:" data-en="Account number:">অ্যাকাউন্ট নম্বর:</span><span></span></div><div><span data-bn="রাউটিং নম্বর:" data-en="Routing number:">রাউটিং নম্বর:</span><span></span></div><div><span data-bn="সুইফট কোড:" data-en="SWIFT code:">সুইফট কোড:</span><span></span></div></div>
 <a class="btn" href="https://www.facebook.com/uywso" target="_blank" rel="noopener"><span data-bn="ফেসবুকে যোগাযোগ" data-en="Contact on Facebook">ফেসবুকে যোগাযোগ</span></a>
@@ -510,41 +494,6 @@ attributes:true,
 attributeFilter:["lang"]
 });
 })();
-
-// DONATION AMOUNT SELECTOR
-
-(()=>{
-const a = document.getElementById("donateAmount");
-const bs = [...document.querySelectorAll("#donation-page [data-amount]")];
-
-function sync(){
-bs.forEach(b=>{
-b.setAttribute("aria-pressed",String(b.dataset.amount===a.value));
-});
-}
-
-bs.forEach(b=>{
-b.addEventListener("click",()=>{
-a.value = b.dataset.amount;
-sync();
-});
-});
-
-a.addEventListener("input",sync);
-})();
-
-// Enable the test form only after the operator enables the backend.
-// Health endpoint is cross-origin; do not rely on a browser health fetch.
-// Explicit operator switch: change false to true only after compliance and backend verification.
-const testFormEnabled = true;
-const testPayButton = document.getElementById("testPayButton");
-testPayButton.disabled = !testFormEnabled;
-const testPayStatus = document.getElementById("testPayStatus");
-function updateTestStatus(){
- testPayStatus.textContent = testFormEnabled ? "" : (document.documentElement.lang === "en" ? "Test payment is not enabled yet." : "পরীক্ষামূলক পেমেন্ট এখনো চালু হয়নি।");
-}
-updateTestStatus();
-new MutationObserver(updateTestStatus).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 
 // Country and currency preview; never changes the amount submitted to the gateway.
 (()=>{
