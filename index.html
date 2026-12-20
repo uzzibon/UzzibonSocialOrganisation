@@ -137,7 +137,7 @@ section{margin:12px;padding:20px 12px}
 <main>
 
 <div class="hero" id="home">
-<img id="slide" src="photo2.jpg" alt="Organisation activities">
+<img id="slide" src="winter-slide-01.webp" alt="Organisation activities">
 <div>
 <h2 data-bn="মানবতার সেবায় উজ্জীবন" data-en="Uzzibon in the Service of Humanity">মানবতার সেবায় উজ্জীবন</h2>
 <button aria-label="Previous" onclick="move(-1)">❮</button>
@@ -416,12 +416,12 @@ document.getElementById("enBtn").addEventListener("click",()=>setLanguage("en"))
 
 // AUTOMATIC PHOTO SLIDER
 
-let pics = [2,3,6,7,10,1,4,5,8,11,12,13,14];
+let pics = ['winter-slide-01.webp', 'winter-slide-02.webp', 'winter-slide-03.webp', 'winter-slide-04.webp', 'winter-slide-05.webp', 'winter-slide-06.webp', 'winter-slide-07.webp', 'winter-slide-08.webp', 'winter-slide-09.webp', 'photo2.jpg', 'photo3.jpg', 'photo6.jpg', 'photo7.jpg', 'photo10.jpg', 'photo1.jpg', 'photo4.jpg', 'photo5.jpg', 'photo8.jpg', 'photo11.jpg', 'photo12.jpg', 'photo13.jpg', 'photo14.jpg'];
 let i = 0;
 
 function move(n){
 i = (i+n+pics.length)%pics.length;
-document.getElementById("slide").src = "photo"+pics[i]+".jpg";
+document.getElementById("slide").src = pics[i];
 }
 
 let timer = setInterval(()=>move(1),4500);
