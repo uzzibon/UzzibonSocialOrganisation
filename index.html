@@ -90,9 +90,36 @@ section{margin:12px;padding:20px 12px}
 
 .language{align-items:flex-start}.header-actions{display:flex;flex-direction:column;gap:4px;width:max-content;max-width:100%;margin:5px}.header-actions .top-donate{margin:0;text-align:center;white-space:nowrap}.store-icons{display:flex;justify-content:center;align-items:center;gap:8px}.store-link{display:inline-flex;align-items:center;justify-content:center;width:36px;height:32px;color:#fff;background:transparent;border:0;text-decoration:none;padding:0}.store-link svg{width:24px;height:24px;display:block}.store-link[aria-disabled=true]{cursor:default}.store-link:focus-visible{outline:2px solid #ffcf45;outline-offset:2px}
 </style>
+
+<!-- Uzzibon cinematic welcome -->
+<style>
+#uzzWelcome{display:none;position:fixed;inset:0;z-index:2147483647;background:radial-gradient(ellipse at 50% 40%,#203529,#050907 72%);color:white;text-align:center;align-items:center;justify-content:center;flex-direction:column;padding:20px;overflow:hidden;animation:uzzWelcomeExit 2s linear both}
+html.uzzWelcomeActive #uzzWelcome{display:flex}html.uzzWelcomeActive{overflow:hidden}
+#uzzWelcome svg{width:min(300px,85vw);height:auto;flex-shrink:0}#uzzWelcome h2{font-size:clamp(20px,4vw,32px);line-height:1.4;margin:8px 0}#uzzWelcome p{max-width:560px;font-size:clamp(12px,2.5vw,16px)}
+#uzzWelcome .uwLeft{animation:uwLeft .65s ease-out both}#uzzWelcome .uwRight{animation:uwRight .65s ease-out both}#uzzWelcome .uwHands{animation:uwHands .25s .8s both}#uzzWelcome .uwSmile{transform-origin:150px 65px;animation:uwSmile .45s .8s both}#uzzWelcome .uwSpark{transform-origin:150px 65px;animation:uwSpark .65s .6s both}
+@keyframes uwLeft{from{transform:translateX(-65px);opacity:0}to{transform:translateX(0);opacity:1}}@keyframes uwRight{from{transform:translateX(65px);opacity:0}to{transform:translateX(0);opacity:1}}@keyframes uwHands{to{opacity:0}}@keyframes uwSmile{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}@keyframes uwSpark{0%{opacity:0;transform:scale(.3)}40%{opacity:1}100%{opacity:0;transform:scale(1.4)}}@keyframes uzzWelcomeExit{0%,85%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#uzzWelcome .uwLeft,#uzzWelcome .uwRight,#uzzWelcome .uwHands,#uzzWelcome .uwSmile,#uzzWelcome .uwSpark{animation:none}#uzzWelcome .uwHands,#uzzWelcome .uwSpark{display:none}}
+</style>
+<script>
+(()=>{try{if(location.hash || new URLSearchParams(location.search).has('payment') || sessionStorage.getItem('uzzWelcomeSeenV1'))return;sessionStorage.setItem('uzzWelcomeSeenV1','1');document.documentElement.classList.add('uzzWelcomeActive')}catch(e){/* Storage unavailable: leave website accessible. */}})();
+</script>
 </head>
 
 <body>
+<div id="uzzWelcome" aria-hidden="true">
+<svg viewBox="0 0 300 130" aria-hidden="true"><defs><linearGradient id="uwGold"><stop stop-color="#a27a35"/><stop offset=".5" stop-color="#ffe6a4"/><stop offset="1" stop-color="#d4ab57"/></linearGradient><filter id="uwGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g stroke="url(#uwGold)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#uwGlow)"><g class="uwHands"><g class="uwLeft"><path d="M8 49H53L83 31Q95 26 106 35L133 53L157 76Q164 84 156 90Q151 94 144 88L121 70M8 84H52L87 94Q100 100 110 94L122 88M53 49V84M95 79L117 96Q124 102 132 96L136 91M107 72L134 94Q142 100 149 92"/></g><g class="uwRight"><path d="M292 49H246L213 31Q202 27 191 35L162 35L131 54Q122 60 129 67Q135 72 145 65L163 54L191 78Q200 88 191 95L177 101Q168 105 160 96M292 84H246L209 93L193 96M246 49V84M169 79L184 94M158 88L172 101"/></g></g><g class="uwSpark"><circle cx="150" cy="65" r="53" stroke-width="1"/><path d="M150 0V12M150 118V130M85 65H97M203 65H215M105 20L113 28M195 20L187 28M105 110L113 102M195 110L187 102"/></g><g class="uwSmile"><circle cx="150" cy="65" r="43"/><path d="M125 56Q133 44 141 56M159 56Q167 44 175 56M127 76Q150 103 173 76" stroke-width="3.5"/></g></g></svg>
+<div style="color:#e7c477;font-size:11px;letter-spacing:3px">TOGETHER FOR HUMANITY</div>
+<h2>উজ্জীবন সোস্যাল অর্গানাইজেশন</h2>
+<div style="color:#e7c477;font-size:12px;letter-spacing:1.5px">UZZIBON SOCIAL ORGANISATION</div>
+<div style="height:1px;width:65px;background:#b99850;margin:16px auto"></div>
+<p style="color:#c9d4cd">সমাজ কল্যাণে নিবেদিত একটি অরাজনৈতিক স্বেচ্ছাসেবী সংগঠন।</p>
+<p style="color:#e7c477">মানুষের কল্যাণে, মানবতার পাশে।</p>
+<small style="color:#a3b3a9;letter-spacing:2px">EST. 2008 • REG. 0754</small>
+</div>
+<script>
+(()=>{const root=document.documentElement, splash=document.getElementById('uzzWelcome');if(!root.classList.contains('uzzWelcomeActive'))return;const finish=()=>{root.classList.remove('uzzWelcomeActive');splash.remove()};splash.addEventListener('animationend',e=>{if(e.target===splash&&e.animationName==='uzzWelcomeExit')finish()});setTimeout(finish,2000);})();
+</script>
+
 
 <header>
 <div id="uzzClock">
