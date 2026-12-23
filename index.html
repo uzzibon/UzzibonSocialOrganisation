@@ -97,6 +97,11 @@ section{margin:12px;padding:20px 12px}
 </style><script>
 (()=>{try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash||new URLSearchParams(location.search).has('payment')||sessionStorage.getItem('uzzWinterSeenV1'))return;sessionStorage.setItem('uzzWinterSeenV1','1');document.documentElement.classList.add('uzzWelcomeActive');setTimeout(()=>document.documentElement.classList.remove('uzzWelcomeActive'),4000)}catch(e){}})();
 </script>
+
+<!-- Design 40: presentation only -->
+<style id="design40">
+body{background:#f1f5ef}body>header{background:radial-gradient(ellipse at top,#217751,#073c2a 75%);padding:18px 4% 38px}body>header>img{border:3px solid #e3cc88;box-shadow:0 0 30px #b9e5c53b}body>header h1{animation:d40rise .7s ease}body>header .d40english{color:#f3d58a;font-weight:700;letter-spacing:1.5px}body>header .d40tag{color:#cbe7d2}.language button{background:#ffffff18;border-radius:24px}.language .top-donate{border-radius:24px;background:#f4d17b}body>nav{top:5px;margin:-16px auto 12px;width:94%;max-width:1300px;border:1px solid #ffffff40;border-radius:15px;background:#103d2df5;box-shadow:0 5px 20px #062e2525;backdrop-filter:blur(12px)}body>nav a{border-radius:8px}body>nav a:hover,body>nav a:focus-visible{background:#ffffff25}.breaking{margin:10px auto;width:94%;max-width:1300px;border-radius:8px}.hero{width:94%;max-width:1300px;margin:auto;border-radius:18px;overflow:hidden;scroll-margin-top:140px}.hero>div{background:linear-gradient(0deg,#06291f,#123d2b);padding:12px}.hero button{background:#ffffff22;border-radius:50%;min-width:42px}.hero h2{font-size:clamp(22px,3vw,34px)}.d40thumbs{display:flex;gap:8px;overflow-x:auto;width:94%;max-width:1300px;margin:10px auto;padding:4px}.d40thumbs button{flex:0 0 76px;height:52px;padding:0;margin:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#dbe6db}.d40thumbs button[aria-current=true]{border-color:#b28a32}.d40thumbs img{width:100%;height:100%;object-fit:cover}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:transparent;width:94%;max-width:1150px;margin:12px auto;padding:0}.stats span{background:white;border-radius:12px;padding:20px 8px;box-shadow:0 3px 12px #153d2b12;font-size:clamp(14px,2vw,22px)}main>section{width:94%;border-radius:18px;box-shadow:0 4px 18px #153d2b0c}main>section>h2:after{content:'';display:block;width:45px;height:3px;background:#c3a453;margin:10px auto}main figure{border-radius:12px;transition:box-shadow .2s}main figure:hover{box-shadow:0 5px 18px #153d2b25}body>footer{background:#062f23} @keyframes d40rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@media(max-width:600px){body>nav{padding:5px}body>nav a{padding:4px 6px;font-size:13px}.stats{gap:5px}.stats span{padding:12px 4px}main>section{padding:20px 12px}}@media(prefers-reduced-motion:reduce){body>header h1{animation:none}}
+</style>
 </head>
 
 <body>
@@ -129,6 +134,8 @@ section{margin:12px;padding:20px 12px}
 <h1 data-bn="উজ্জীবন সোস্যাল অর্গানাইজেশন" data-en="Uzzibon Social Organisation">উজ্জীবন সোস্যাল অর্গানাইজেশন</h1>
 
 <p data-bn="সমাজ কল্যাণে নিবেদিত একটি অরাজনৈতিক স্বেচ্ছাসেবী সংগঠন।" data-en="A non-political voluntary organisation dedicated to social welfare.">সমাজ কল্যাণে নিবেদিত একটি অরাজনৈতিক স্বেচ্ছাসেবী সংগঠন।</p>
+<div class="d40english" data-bn="UZZIBON SOCIAL ORGANISATION" data-en="উজ্জীবন সোস্যাল অর্গানাইজেশন">UZZIBON SOCIAL ORGANISATION</div>
+<p class="d40tag" data-bn="মানুষের কল্যাণে, মানবতার পাশে।" data-en="For the people, for humanity.">মানুষের কল্যাণে, মানবতার পাশে।</p>
 </header>
 
 <nav>
@@ -167,6 +174,7 @@ section{margin:12px;padding:20px 12px}
 </div>
 </div>
 
+<div id="d40thumbs" class="d40thumbs" aria-label="Photo slideshow thumbnails"></div>
 <div class="stats">
 <span data-bn="প্রতিষ্ঠিত: ২০০৮" data-en="Established: 2008">প্রতিষ্ঠিত: ২০০৮</span>
 <span data-bn="নিবন্ধন: ০৭৫৪" data-en="Reg: 0754">নিবন্ধন: ০৭৫৪</span>
@@ -590,5 +598,8 @@ function close(focus=true){panel.hidden=true;toggle.setAttribute('aria-expanded'
 toggle.onclick=()=>{if(!panel.hidden){close();return}panel.hidden=false;toggle.setAttribute('aria-expanded','true');if(!greeted){add(tr('আসসালামু আলাইকুম! 🌿 উজ্জীবন সোস্যাল অর্গানাইজেশনে স্বাগতম। কীভাবে সাহায্য করতে পারি?','Hello! 🌿 Welcome to Uzzibon Social Organisation. How can I help?'));greeted=true}input.focus()};$('uzChatClose').onclick=()=>close();$('uzChatForm').onsubmit=e=>{e.preventDefault();send(input.value);input.value=''};panel.addEventListener('keydown',e=>{if(e.key==='Escape')close()});window.addEventListener('hashchange',()=>{if(location.hash==='#donation-page')close(false)});new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});labels();})();
 </script>
 
+<script id="design40-thumbnails">
+(()=>{const box=document.getElementById('d40thumbs'),photo=document.getElementById('slide');if(!box||!photo||typeof pics==='undefined')return;const buttons=pics.map((src,n)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(n+1));const im=document.createElement('img');im.src=src;im.alt='';im.loading='lazy';b.append(im);b.addEventListener('click',()=>move(n-i));box.append(b);return b});const sync=()=>buttons.forEach((b,n)=>b.setAttribute('aria-current',String(n===i)));new MutationObserver(sync).observe(photo,{attributes:true,attributeFilter:['src']});sync()})();
+</script>
 </body>
 </html>
