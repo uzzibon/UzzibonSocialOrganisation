@@ -601,5 +601,21 @@ toggle.onclick=()=>{if(!panel.hidden){close();return}panel.hidden=false;toggle.s
 <script id="design40-thumbnails">
 (()=>{const box=document.getElementById('d40thumbs'),photo=document.getElementById('slide');if(!box||!photo||typeof pics==='undefined')return;const buttons=pics.map((src,n)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(n+1));const im=document.createElement('img');im.src=src;im.alt='';im.loading='lazy';b.append(im);b.addEventListener('click',()=>move(n-i));box.append(b);return b});const sync=()=>buttons.forEach((b,n)=>b.setAttribute('aria-current',String(n===i)));new MutationObserver(sync).observe(photo,{attributes:true,attributeFilter:['src']});sync()})();
 </script>
+
+<script id="uzz-prayer-notice">
+(()=>{
+const el=document.querySelector('.breaking-window span[data-bn]');if(!el)return;
+const original={bn:el.dataset.bn,en:el.dataset.en};
+const fallback={lat:23.6238,lon:90.5,zone:'Asia/Dhaka',bn:'নারায়ণগঞ্জ (ডিফল্ট)',en:'Narayanganj (default)',method:1,school:1};
+let place=fallback,last='',busy=false,retry=0;
+const button=document.createElement('button');button.type='button';button.style.cssText='border:0;background:transparent;color:inherit;padding:8px;cursor:pointer;flex-shrink:0';document.querySelector('.breaking').append(button);
+function label(){button.textContent=document.documentElement.lang==='en'?'📍 Location':'📍 লোকেশন';button.title=document.documentElement.lang==='en'?'Use GPS for prayer times':'নামাজের সময়ের জন্য GPS ব্যবহার করুন';}
+function show(bn,en){el.dataset.bn=bn+' ◆ '+original.bn;el.dataset.en=en+' ◆ '+original.en;el.textContent=el.dataset[document.documentElement.lang==='en'?'en':'bn'];}
+function date(){return new Intl.DateTimeFormat('en-GB',{timeZone:place.zone,day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date()).replaceAll('/','-');}
+async function refresh(force=false){if(busy)return;const p=place,d=date(),key=[p.lat,p.lon,p.zone,d].join('|');if(!force&&(key===last||Date.now()<retry))return;busy=true;show('🕌 নামাজের সময়সূচি লোড হচ্ছে','🕌 Loading prayer times');try{const u=new URL('https://api.aladhan.com/v1/timings/'+d);u.search=new URLSearchParams({latitude:p.lat,longitude:p.lon,method:p.method,school:p.school,timezonestring:p.zone});const r=await fetch(u,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('HTTP');const j=await r.json();if(j.code!==200||!j.data?.timings)throw Error('data');const names=['Fajr','Dhuhr','Asr','Maghrib','Isha'],bn=['ফজর','যোহর','আসর','মাগরিব','ইশা'];const times=names.map(n=>{const m=/^(\d{2}):(\d{2})/.exec(j.data.timings[n]);if(!m||+m[1]>23||+m[2]>59)throw Error('time');return [+m[1],+m[2]]});if(place!==p||date()!==d)return;const fmt=(v,l)=>{const [h,m]=v;return new Intl.NumberFormat(l,{useGrouping:false}).format(h%12||12)+':'+new Intl.NumberFormat(l,{minimumIntegerDigits:2,useGrouping:false}).format(m)+(h<12?' AM':' PM')};show('🕌 আজকের নামাজের সময় ('+p.bn+', '+d.replace(/\d/g,x=>'০১২৩৪৫৬৭৮৯'[x])+') — '+names.map((n,i)=>bn[i]+' '+fmt(times[i],'bn-BD')).join(' ◆ '),'🕌 Prayer times ('+p.en+', '+d+') — '+names.map((n,i)=>n+' '+fmt(times[i],'en-GB')).join(' ◆ '));last=key;retry=0;}catch(e){if(place===p){show('🕌 নামাজের সময় এখন পাওয়া যাচ্ছে না','🕌 Prayer times temporarily unavailable');retry=Date.now()+60000;}}finally{busy=false;if(place!==p)refresh(true);}}
+function locate(){if(!navigator.geolocation)return; navigator.geolocation.getCurrentPosition(pos=>{const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Dhaka';const bd=zone==='Asia/Dhaka';place={lat:Math.round(pos.coords.latitude*100)/100,lon:Math.round(pos.coords.longitude*100)/100,zone,bn:'আপনার লোকেশন',en:'Your location',method:bd?1:3,school:bd?1:0};last='';retry=0;refresh(true);},()=>{}, {timeout:10000,maximumAge:300000,enableHighAccuracy:false});}
+button.addEventListener('click',locate);label();new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});refresh();if(navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(p=>{if(p.state==='granted')locate();}).catch(()=>{});setInterval(()=>refresh(),30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+})();
+</script>
 </body>
 </html>
