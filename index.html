@@ -380,9 +380,9 @@ src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.c
 
 <!-- BACKGROUND MUSIC -->
 
-<audio id="bgMusic" loop preload="none" src="mweb.mp3"></audio>
+<audio id="bgMusic" autoplay loop preload="auto" src="standing-for-humanity.mp3"></audio>
 
-<button id="musicBtn" type="button" aria-label="Play or pause music" aria-pressed="false" title="Music OFF">🔇</button>
+<button id="musicBtn" type="button" aria-label="Tap to play music" aria-pressed="false" title="Tap to play music">🎵</button>
 
 <style>#uzzAnalyticsPanel{position:fixed;bottom:12px;left:12px;right:12px;max-width:480px;background:#fff;color:#173c2c;border:1px solid #075331;border-radius:12px;padding:16px;z-index:100001;box-shadow:0 4px 20px #0003;text-align:left}#uzzAnalyticsPanel[hidden]{display:none}#uzzAnalyticsPanel button{margin:6px 6px 0 0}#uzzAnalyticsSettings{margin:8px}</style>
 <div id="uzzAnalyticsPanel" role="region" aria-label="Analytics preferences" hidden><strong data-bn="অ্যানালিটিক্স কুকি" data-en="Analytics cookies">অ্যানালিটিক্স কুকি</strong><p data-bn="ওয়েবসাইট উন্নত করতে ঐচ্ছিক ব্যবহার পরিসংখ্যান সংগ্রহের অনুমতি দিন। প্রত্যাখ্যান করলেও অনুদান ও অন্যান্য সেবা ব্যবহার করতে পারবেন।" data-en="Allow optional usage statistics to improve our website. Declining does not affect donations or other services.">ওয়েবসাইট উন্নত করতে ঐচ্ছিক ব্যবহার পরিসংখ্যান সংগ্রহের অনুমতি দিন। প্রত্যাখ্যান করলেও অনুদান ও অন্যান্য সেবা ব্যবহার করতে পারবেন।</p><button type="button" id="uzzAnalyticsAccept" data-bn="অনুমতি দিন" data-en="Accept">অনুমতি দিন</button><button type="button" id="uzzAnalyticsReject" data-bn="প্রত্যাখ্যান করুন" data-en="Decline">প্রত্যাখ্যান করুন</button></div>
@@ -528,32 +528,50 @@ document.getElementById("pause").textContent = "Ⅱ";
 }
 }
 
-// BACKGROUND MUSIC CONTROL
+// BACKGROUND MUSIC CONTROL — Standing for Humanity
 
 (()=>{
 const a = document.getElementById("bgMusic");
 const b = document.getElementById("musicBtn");
-
 a.volume = .35;
-
+let wantsMusic = true;
+let pending = false;
 const sync = ()=>{
-b.textContent = a.paused?"🔇":"🔊";
-b.title = a.paused ? "Music OFF" : "Music ON";
-b.setAttribute("aria-pressed",String(!a.paused));
+  b.textContent = !a.paused ? "🔊" : wantsMusic ? "🎵" : "🔇";
+  b.title = !a.paused ? "Music ON — click to pause" : wantsMusic ? "Tap to play music" : "Music OFF — click to play";
+  b.setAttribute("aria-pressed",String(!a.paused));
+  b.setAttribute("aria-label",b.title);
 };
-
+const playMusic = async ()=>{
+  if(!wantsMusic || pending || !a.paused) return;
+  pending = true;
+  try { await a.play(); if(!wantsMusic) a.pause(); }
+  catch(e) { /* Browser autoplay restrictions: retry after a user gesture. */ }
+  finally { pending = false; sync(); }
+};
 a.addEventListener("play",sync);
 a.addEventListener("pause",sync);
-
+a.addEventListener("error",sync);
 b.addEventListener("click",()=>{
-if(a.paused){
-a.play().catch(sync);
-}else{
-a.pause();
-}
+  if(!a.paused || pending){
+    wantsMusic = false;
+    a.pause();
+    sync();
+  }else{
+    wantsMusic = true;
+    playMusic();
+  }
 });
-
+// Auto-start unless blocked; a later gesture unlocks playback.
+// Clicking the music button is handled separately so it never toggles twice.
+const unlock = e => {
+  if(e.target instanceof Element && e.target.closest("#musicBtn")) return;
+  if(wantsMusic && a.paused) playMusic();
+};
+document.addEventListener("click",unlock);
+document.addEventListener("keydown",unlock);
 sync();
+playMusic();
 })();
 
 // LIVE BANGLADESH DATE AND TIME
